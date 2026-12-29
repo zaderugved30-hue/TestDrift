@@ -1,6 +1,8 @@
 ﻿# Internal prompts, upload bundles & local caches
 TestDrift_Antigravity_Master_Prompt.md
 testdrift_bundle.txt
+*.zip
+index_*.html
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
