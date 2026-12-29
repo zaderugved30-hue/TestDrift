@@ -1,0 +1,50 @@
+TestDrift
+Diagnostic Laboratory Workload Intelligence
+Maharashtra  |  April 2021 to March 2024
+
+Open the results on Windows
+
+1. Extract TestDrift.zip to D:\ or another location you can write to.
+   The archive contains one TestDrift folder. If you choose D:\, this
+   file should be at D:\TestDrift\START_HERE.txt.
+
+2. Start with outputs\excel\TestDrift.xlsx. In Summary, select the
+   district in B15 and assumed patient growth in C15. For Jalna,
+   10% growth gives 8,17,442 projected tests at the same testing rate.
+
+3. Open notebooks\TestDrift_EDA.ipynb in Jupyter or VS Code. All four
+   charts and the analysis are saved. To run the cells again, select
+   the project Python environment after setup below and choose Run All.
+
+4. Open PowerBI\TestDrift.pbip in Power BI Desktop, then select
+   Home > Refresh. Keep TestDrift.Report and TestDrift.SemanticModel
+   beside the PBIP file. Check the four pages using docs\verification.md.
+   The supplied project has passed file and field checks. Windows Desktop
+   rendering and conversion to a PBIX still require verification.
+
+5. Read docs\findings.md for recommendations. For a query in pgAdmin,
+   choose sql\executable\03_district_panel.sql and execute the whole file.
+   The ten matching results are in outputs\sql.
+
+Optional full refresh
+
+Use Python 3.12, PostgreSQL server tools and internet for first setup.
+Close Power BI first. Save any custom changes to the model separately.
+Open a regular PowerShell window and run these commands for D:\TestDrift.
+
+    Set-Location D:\TestDrift
+    .\refresh.cmd
+
+Select .venv\Scripts\python.exe as the notebook kernel in VS Code.
+Subsequent runs can use .\refresh.cmd --offline with the included data.
+The launcher refreshes SQL exports, Python charts and the Power BI data
+model. It preserves the Excel workbook and saved notebook.
+
+Expected checks
+
+105 district-year records, 70 annual comparisons and 10 query exports.
+The three review districts are Jalna, Nandurbar and Osmanabad.
+The last query returns a CSV with just a header when validation passes.
+
+See README.md for full setup and sources. If you used custom settings,
+the optional variable names are TESTDRIFT_PGBIN and TESTDRIFT_DSN.

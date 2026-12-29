@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.1.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "TestDrift.json",
+      "reportVersionAtImport": "5.59",
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "TestDrift.json",
+          "path": "TestDrift.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "TestDrift1.png",
+          "path": "TestDrift1.png",
+          "type": "Image"
+        },
+        {
+          "name": "TestDrift2.png",
+          "path": "TestDrift2.png",
+          "type": "Image"
+        },
+        {
+          "name": "TestDrift3.png",
+          "path": "TestDrift3.png",
+          "type": "Image"
+        },
+        {
+          "name": "TestDrift4.png",
+          "path": "TestDrift4.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ]
+}

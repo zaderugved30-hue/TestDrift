@@ -1,0 +1,14 @@
+{
+  "name": "TestDrift",
+  "dataColors": [
+    "#037F7B",
+    "#4465BA",
+    "#DB6A36",
+    "#79B7B4",
+    "#7152A6",
+    "#94A6C3"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#183752",
+  "tableAccent": "#037F7B"
+}

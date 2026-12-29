@@ -1,0 +1,25 @@
+{
+  "url": "https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/08/2025081946322959.pdf",
+  "pdf_pages": [
+    88,
+    89,
+    90
+  ],
+  "published_pages": [
+    85,
+    86,
+    87
+  ],
+  "source_columns": [
+    "tests, patients",
+    "tests, patients",
+    "patients, tests"
+  ],
+  "reference_sha256": "e918ae4627a9d4bf57479a44d785d0e10c2eedfb686b97c2f46e6e0a063e2909",
+  "mode": "verified PDF extraction",
+  "run_utc": "2026-12-29T08:50:24.486225+00:00",
+  "downloaded_sha256": "e918ae4627a9d4bf57479a44d785d0e10c2eedfb686b97c2f46e6e0a063e2909",
+  "retrieved_utc": "2026-12-29T08:50:29.146943+00:00",
+  "reference_hash_match": true,
+  "dataset_sha256": "01c3251084abb90de12add15f6c13d373536e5951fd7f2a07c47e9885deaa688"
+}

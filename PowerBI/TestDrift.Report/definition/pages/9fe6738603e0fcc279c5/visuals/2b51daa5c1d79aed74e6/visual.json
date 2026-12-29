@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "2b51daa5c1d79aed74e6",
+  "position": {
+    "x": 748,
+    "y": 347,
+    "width": 654,
+    "height": 405,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lab"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "Lab.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lab"
+                    }
+                  },
+                  "Property": "Patient growth"
+                }
+              },
+              "queryRef": "Lab.Patient growth",
+              "nativeQueryRef": "Patient growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lab"
+                    }
+                  },
+                  "Property": "Test growth"
+                }
+              },
+              "queryRef": "Lab.Test growth",
+              "nativeQueryRef": "Test growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lab"
+                    }
+                  },
+                  "Property": "Tests per patient"
+                }
+              },
+              "queryRef": "Lab.Tests per patient",
+              "nativeQueryRef": "Tests per patient"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Lab"
+                  }
+                },
+                "Property": "Test growth"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

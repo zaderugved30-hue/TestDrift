@@ -1,0 +1,11 @@
+﻿# Internal prompts, upload bundles & local caches
+TestDrift_Antigravity_Master_Prompt.md
+testdrift_bundle.txt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+~$*.xlsx

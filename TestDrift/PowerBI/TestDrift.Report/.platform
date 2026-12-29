@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TestDrift"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "67d57a31-396f-5b4c-aac5-1459beb093f0"
+  }
+}
