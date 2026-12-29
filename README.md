@@ -1,6 +1,6 @@
 # TestDrift — Maharashtra Diagnostic Laboratory Workload Intelligence
 
-[![Live 3D Dashboard](https://img.shields.io/badge/Live_3D_Dashboard-Open_Interactive_Suite-14b8a6?style=for-the-badge&logo=githubpages&logoColor=white)](https://zaderugved30-hue.github.io/TestDrift/)
+[![Live 3D Dashboard](file:///D:/TestDrift/index.html)
 [![SQL Control Gate](https://img.shields.io/badge/SQL_Control_Gate-PASS_(105_Rows)-34d399?style=for-the-badge&logo=postgresql&logoColor=white)](docs/verification.md)
 [![Power BI](https://img.shields.io/badge/Power_BI-PBIP_Semantic_Model-f2c811?style=for-the-badge&logo=powerbi&logoColor=black)](PowerBI/TestDrift.pbip)
 [![Python EDA](https://img.shields.io/badge/Python-3.12_EDA_Verified-3776ab?style=for-the-badge&logo=python&logoColor=white)](notebooks/TestDrift_EDA.ipynb)
@@ -11,7 +11,7 @@
 
 ## Live Interactive 3D Dashboard
 
-**[Launch the 4-Page 3D Dashboard on GitHub Pages](https://zaderugved30-hue.github.io/TestDrift/)**
+**[Launch the 4-Page 3D Dashboard on GitHub Pages](file:///D:/TestDrift/index.html)**
 
 All four Power BI report pages are mirrored in a single, zero-dependency interactive web application (`index.html`) powered by the exact reconciled PostgreSQL and Power BI semantic model dataset (105 district-year records, 0 exceptions):
 
