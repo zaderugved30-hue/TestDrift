@@ -1,0 +1,5 @@
+﻿*.sql linguist-detectable=true
+*.sql linguist-language=SQL
+notebooks/*.ipynb linguist-vendored
+*.cmd linguist-vendored
+index.html linguist-vendored
