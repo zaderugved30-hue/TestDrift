@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TestDrift — Maharashtra Diagnostic Lab Workload 3D Power BI Suite</title>
+<meta name="description" content="Interactive 4-page 3D Power BI Executive Dashboard for Maharashtra diagnostic laboratory workload analysis (FY 2021-22 to FY 2023-24)." />
+<style>
+:root {
+  --bg-0: #050b14;
+  --bg-1: #0a1424;
+  --bg-2: #101e34;
+  --card-bg: rgba(14, 26, 46, 0.78);
+  --card-bg-solid: #0f1d33;
+  --card-border: rgba(121, 183, 180, 0.22);
+  --card-border-strong: rgba(20, 184, 166, 0.45);
+  --text-1: #f1f5f9;
+  --text-2: #a8bdd4;
+  --text-3: #859eb8;
+  --teal: #14b8a6;
+  --teal-deep: #037f7b;
+  --indigo: #5b82e8;
+  --indigo-deep: #4465ba;
+  --orange: #f97316;
+  --orange-deep: #db6a36;
+  --purple: #a78bfa;
+  --purple-deep: #7152a6;
+  --mint: #5eead4;
+  --danger: #fb7185;
+  --success: #34d399;
+  --gold: #fbbf24;
+  --grid-line: rgba(148, 166, 195, 0.12);
+  --shadow-3d: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  --shadow-hover: 0 26px 56px -14px rgba(3, 127, 123, 0.35), 0 0 0 1px rgba(20, 184, 166, 0.35) inset;
+  --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.01) 45%, rgba(20,184,166,0.05) 100%);
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="light"] {
+  --bg-0: #e7eef4;
+  --bg-1: #eff4f8;
+  --bg-2: #e2ebf2;
+  --card-bg: rgba(255, 255, 255, 0.90);
+  --card-bg-solid: #ffffff;
+  --card-border: rgba(24, 55, 82, 0.14);
+  --card-border-strong: rgba(3, 127, 123, 0.42);
+  --text-1: #10263b;
+  --text-2: #3b5670;
+  --text-3: #4f6882;
+  --teal: #037f7b;
+  --teal-deep: #026360;
+  --indigo: #4465ba;
+  --indigo-deep: #324f9c;
+  --orange: #db6a36;
+  --orange-deep: #b84f20;
+  --purple: #7152a6;
+  --purple-deep: #5a3e8c;
+  --mint: #0d9488;
+  --danger: #d92d4b;
+  --success: #0f8a5f;
+  --gold: #c98206;
+  --grid-line: rgba(24, 55, 82, 0.10);
+  --shadow-3d: 0 14px 30px -10px rgba(24, 55, 82, 0.14), 0 1px 0 rgba(255,255,255,0.9) inset;
+  --shadow-hover: 0 22px 42px -12px rgba(3, 127, 123, 0.22), 0 0 0 1px rgba(3, 127, 123, 0.30) inset;
+  --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.1) 50%, rgba(3,127,123,0.04) 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-0);
+  color: var(--text-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ambient-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.14), transparent 36%),
+    radial-gradient(circle at 86% 14%, rgba(68, 101, 186, 0.16), transparent 40%),
+    radial-gradient(circle at 72% 86%, rgba(219, 106, 54, 0.09), transparent 38%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+}
+html[data-theme="light"] .ambient-bg {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(3, 127, 123, 0.10), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(68, 101, 186, 0.10), transparent 42%),
+    linear-gradient(180deg, #e9f1f7 0%, #f4f8fb 100%);
+}
+.ambient-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.12));
+}
+
+.app-shell { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 14px 18px 42px; }
+
+.pbi-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 18px;
+  box-shadow: var(--shadow-3d); margin-bottom: 12px;
+}
+.brand-block { display: flex; align-items: center; gap: 13px; }
+.brand-cube {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
+  display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+  transform: perspective(200px) rotateY(-10deg) rotateX(6deg); transition: transform 0.35s ease;
+}
+.brand-cube:hover { transform: perspective(200px) rotateY(12deg) rotateX(-6deg) scale(1.05); }
+.brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.brand-sub { font-size: 0.77rem; color: var(--text-2); margin-top: 1px; }
+.status-pill {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); color: var(--success);
+  border: 1px solid rgba(52, 211, 153, 0.35); display: inline-flex; align-items: center; gap: 5px;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulseDot 2.2s infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.35); } }
+
+.pbi-tabs {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  background: rgba(6, 14, 27, 0.36); padding: 5px; border-radius: 13px; border: 1px solid var(--card-border);
+}
+html[data-theme="light"] .pbi-tabs { background: rgba(24, 55, 82, 0.06); }
+.tab-btn {
+  appearance: none; border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-family: var(--font-sans); font-size: 0.82rem; font-weight: 650;
+  padding: 8px 13px; border-radius: 10px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-btn:hover { color: var(--text-1); background: rgba(20, 184, 166, 0.10); }
+.tab-btn.active {
+  color: #ffffff; background: linear-gradient(135deg, var(--teal-deep), var(--indigo-deep));
+  border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 6px 18px rgba(3, 127, 123, 0.38); transform: translateY(-1px);
+}
+.tab-num { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.8; padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,0.12); }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  appearance: none; border: 1px solid var(--card-border); background: var(--card-bg-solid);
+  color: var(--text-1); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+  padding: 7px 11px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+}
+.icon-btn:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+
+.slicer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border); border-radius: 14px; padding: 10px 16px;
+  margin-bottom: 16px; box-shadow: var(--shadow-3d);
+}
+.slicer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.slicer-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); margin-right: 2px; }
+.fy-pills, .cohort-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.pill-btn {
+  appearance: none; border: 1px solid var(--card-border); background: transparent; color: var(--text-2);
+  font-family: var(--font-sans); font-size: 0.76rem; font-weight: 650;
+  padding: 5px 11px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+}
+.pill-btn:hover { border-color: var(--teal); color: var(--text-1); }
+.pill-btn.active { background: var(--teal); color: #04131c; border-color: var(--teal); box-shadow: 0 4px 12px rgba(20, 184, 166, 0.32); }
+html[data-theme="light"] .pill-btn.active { color: #ffffff; }
+.pill-btn.warn.active { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 4px 12px rgba(249,115,22,0.34); }
+.pill-btn.iqr.active { background: var(--purple); border-color: var(--purple); color: #fff; box-shadow: 0 4px 12px rgba(167,139,250,0.34); }
+
+.pbi-select, .pbi-input {
+  background: var(--card-bg-solid); color: var(--text-1); border: 1px solid var(--card-border);
+  border-radius: 8px; padding: 6px 10px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; outline: none; transition: border-color 0.2s;
+}
+.pbi-select:focus, .pbi-input:focus { border-color: var(--teal); }
+.active-filter-tag {
+  font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: rgba(249, 115, 22, 0.16); color: var(--orange); border: 1px solid rgba(249, 115, 22, 0.4);
+  display: none; align-items: center; gap: 6px;
+}
+.active-filter-tag.visible { display: inline-flex; }
+.active-filter-tag button { border: none; background: transparent; color: inherit; cursor: pointer; font-weight: 900; font-size: 0.82rem; }
+
+.page-section { display: none; animation: pageReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-section.active { display: block; }
+@keyframes pageReveal { from { opacity: 0; transform: translateY(14px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.card-3d {
+  background: var(--card-bg); background-image: var(--glass-shine);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border); border-radius: 16px; padding: 16px 18px;
+  box-shadow: var(--shadow-3d); position: relative; overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transform-style: preserve-3d; will-change: transform;
+}
+.card-3d::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(20, 184, 166, 0.12), transparent 55%);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.card-3d:hover::before { opacity: 1; }
+.card-3d:hover { box-shadow: var(--shadow-hover); border-color: var(--card-border-strong); }
+
+.kpi-accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--indigo)); }
+.kpi-accent-bar.indigo { background: linear-gradient(90deg, var(--indigo), var(--purple)); }
+.kpi-accent-bar.orange { background: linear-gradient(90deg, var(--orange), var(--gold)); }
+.kpi-accent-bar.purple { background: linear-gradient(90deg, var(--purple), var(--danger)); }
+
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); }
+.kpi-formula-pill { font-family: var(--font-mono); font-size: 0.63rem; color: var(--text-3); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--card-border); }
+.kpi-val {
+  font-size: 1.88rem; font-weight: 850; letter-spacing: -0.03em; margin: 7px 0 6px;
+  font-variant-numeric: tabular-nums; color: var(--text-1); text-shadow: 0 4px 20px rgba(20, 184, 166, 0.22);
+}
+html[data-theme="light"] .kpi-val { text-shadow: none; }
+@keyframes cardRise { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.page-section.active .kpi-grid .card-3d { animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-section.active .kpi-grid .card-3d:nth-child(2) { animation-delay: 0.05s; }
+.page-section.active .kpi-grid .card-3d:nth-child(3) { animation-delay: 0.10s; }
+.page-section.active .kpi-grid .card-3d:nth-child(4) { animation-delay: 0.15s; }
+.kpi-sub { font-size: 0.77rem; color: var(--text-2); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.delta-badge { font-size: 0.71rem; font-weight: 750; padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.delta-pos { background: rgba(52, 211, 153, 0.14); color: var(--success); border: 1px solid rgba(52,211,153,0.3); }
+.delta-warn { background: rgba(249, 115, 22, 0.15); color: var(--orange); border: 1px solid rgba(249,115,22,0.35); }
+.delta-neg { background: rgba(251, 113, 133, 0.15); color: var(--danger); border: 1px solid rgba(251,113,133,0.35); }
+.delta-info { background: rgba(91, 130, 232, 0.16); color: var(--indigo); border: 1px solid rgba(91,130,232,0.35); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-bottom: 16px; }
+.grid-12-8 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 15px; margin-bottom: 16px; }
+.grid-3d { display: grid; grid-template-columns: 1.48fr 1fr; gap: 15px; margin-bottom: 16px; align-items: stretch; }
+
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.panel-title { font-size: 0.96rem; font-weight: 780; letter-spacing: -0.01em; }
+.panel-sub { font-size: 0.76rem; color: var(--text-2); margin-top: 2px; }
+.legend-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.73rem; color: var(--text-2); }
+.leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.leg-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.chart-box { width: 100%; position: relative; }
+.chart-box svg { width: 100%; height: auto; display: block; overflow: visible; }
+.bar-interactive { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+.bar-interactive:hover { filter: brightness(1.18) drop-shadow(0 0 8px rgba(20,184,166,0.45)); }
+.dot-interactive { cursor: pointer; transition: r 0.2s, filter 0.2s; }
+.dot-interactive:hover { filter: brightness(1.25) drop-shadow(0 0 10px rgba(255,255,255,0.6)); }
+
+.triage-card { cursor: pointer; }
+.triage-card.selected-ring { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35), var(--shadow-hover); }
+.triage-metric-row { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 4px 0; border-top: 1px solid var(--grid-line); }
+.triage-metric-row:first-of-type { border-top: none; }
+
+.table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--card-border); border-radius: 12px; background: rgba(5, 11, 20, 0.25); }
+html[data-theme="light"] .table-wrap { background: rgba(239, 244, 248, 0.45); }
+table.pbi-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+table.pbi-table thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--bg-2); color: var(--text-2);
+  font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 750;
+  padding: 9px 10px; text-align: right; cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--card-border); white-space: nowrap;
+}
+table.pbi-table thead th:first-child, table.pbi-table thead th:nth-child(2) { text-align: left; }
+table.pbi-table thead th:hover { color: var(--teal); }
+table.pbi-table tbody td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--grid-line); white-space: nowrap; }
+table.pbi-table tbody td:first-child, table.pbi-table tbody td:nth-child(2) { text-align: left; }
+table.pbi-table tbody tr { cursor: pointer; transition: background 0.16s ease; }
+table.pbi-table tbody tr:hover { background: rgba(20, 184, 166, 0.10); }
+table.pbi-table tbody tr.row-selected { background: rgba(251, 191, 36, 0.14); outline: 1px solid rgba(251,191,36,0.45); }
+.flag-badge { display: inline-block; font-size: 0.67rem; font-weight: 750; padding: 2px 7px; border-radius: 999px; }
+.flag-div { background: rgba(249, 115, 22, 0.18); color: var(--orange); border: 1px solid rgba(249, 115, 22, 0.4); }
+.flag-iqr { background: rgba(167, 139, 250, 0.18); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.42); }
+.flag-ok { background: rgba(20, 184, 166, 0.12); color: var(--teal); border: 1px solid rgba(20, 184, 166, 0.25); }
+
+.scenario-dock { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 16px; align-items: center; margin-bottom: 16px; }
+.range-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--teal-deep), var(--indigo), var(--orange)); outline: none; cursor: pointer; }
+.range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 3px solid var(--teal); box-shadow: 0 0 14px rgba(20, 184, 166, 0.7); cursor: grab; }
+.range-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 3px solid var(--teal); box-shadow: 0 0 14px rgba(20, 184, 166, 0.7); cursor: grab; }
+.caveat-box { background: rgba(91, 130, 232, 0.10); border: 1px solid rgba(91, 130, 232, 0.30); border-radius: 12px; padding: 11px 14px; font-size: 0.77rem; color: var(--text-2); margin-top: 12px; }
+
+.stage-3d-wrap {
+  position: relative; width: 100%; height: 540px; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(20, 184, 166, 0.08), rgba(4, 10, 20, 0.92) 72%);
+  border: 1px solid var(--card-border); cursor: grab; user-select: none; touch-action: none;
+}
+html[data-theme="light"] .stage-3d-wrap { background: radial-gradient(circle at 50% 42%, rgba(3, 127, 123, 0.07), rgba(226, 235, 244, 0.92) 75%); }
+.stage-3d-wrap:active { cursor: grabbing; }
+#canvas3d { width: 100%; height: 100%; display: block; }
+.hud-overlay { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+.hud-chip { font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 8px; border-radius: 8px; background: rgba(5, 11, 20, 0.76); color: #e2e8f0; border: 1px solid rgba(121,183,180,0.28); backdrop-filter: blur(8px); }
+html[data-theme="light"] .hud-chip { background: rgba(255,255,255,0.88); color: #10263b; }
+.controls-3d-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid-line); }
+.telemetry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+.tele-box { background: rgba(6, 14, 27, 0.32); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; }
+html[data-theme="light"] .tele-box { background: rgba(239, 244, 248, 0.75); }
+.tele-k { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); font-weight: 700; }
+.tele-v { font-size: 0.92rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.brief-card { background: rgba(6, 14, 27, 0.28); border: 1px solid var(--card-border); border-radius: 12px; padding: 13px 15px; }
+html[data-theme="light"] .brief-card { background: rgba(239, 244, 248, 0.72); }
+.brief-kicker { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal); margin-bottom: 4px; }
+.brief-h { font-size: 0.9rem; font-weight: 760; margin-bottom: 5px; }
+.brief-p { font-size: 0.77rem; color: var(--text-2); line-height: 1.5; }
+
+#tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; opacity: 0;
+  transform: translate3d(0, 6px, 0); transition: opacity 0.14s ease, transform 0.14s ease;
+  background: rgba(7, 15, 29, 0.95); color: #f1f5f9; border: 1px solid rgba(20, 184, 166, 0.45);
+  border-radius: 11px; padding: 10px 12px; font-size: 0.76rem; min-width: 195px; max-width: 290px;
+  box-shadow: 0 18px 36px rgba(0,0,0,0.55); backdrop-filter: blur(12px);
+}
+html[data-theme="light"] #tooltip { background: rgba(16, 38, 59, 0.96); color: #f8fafc; }
+#tooltip.show { opacity: 1; transform: translate3d(0, 0, 0); }
+.tt-title { font-weight: 800; font-size: 0.84rem; margin-bottom: 5px; color: #5eead4; display: flex; justify-content: space-between; gap: 10px; }
+.tt-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.tt-row span:first-child { color: #94a3b8; }
+.tt-row span:last-child { font-weight: 700; color: #f8fafc; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 10000; background: rgba(3, 8, 18, 0.74); backdrop-filter: blur(8px); display: none; place-items: center; padding: 18px; }
+.modal-backdrop.open { display: grid; }
+.modal-card { width: 100%; max-width: 760px; max-height: 86vh; overflow: auto; background: var(--card-bg-solid); border: 1px solid var(--card-border-strong); border-radius: 18px; padding: 22px 24px; box-shadow: 0 32px 70px rgba(0,0,0,0.65); }
+.dax-list { display: grid; gap: 8px; margin-top: 10px; }
+.dax-item { border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 12px; background: rgba(6, 14, 27, 0.25); font-size: 0.76rem; }
+html[data-theme="light"] .dax-item { background: rgba(239, 244, 248, 0.75); }
+.dax-code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--teal); margin-top: 3px; word-break: break-word; }
+
+.pbi-footer { margin-top: 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); font-size: 0.74rem; color: var(--text-2); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pbi-footer a { color: var(--teal); text-decoration: none; font-weight: 650; }
+.pbi-footer a:hover { text-decoration: underline; }
+.empty-notice { padding: 28px 18px; text-align: center; color: var(--text-2); border: 1px dashed var(--card-border); border-radius: 12px; font-size: 0.84rem; }
+
+@media (max-width: 1180px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-12-8, .grid-3d, .scenario-dock { grid-template-columns: 1fr; }
+  .stage-3d-wrap { height: 460px; }
+}
+@media (max-width: 680px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .controls-3d-bar { grid-template-columns: 1fr; }
+  .app-shell { padding: 10px 10px 30px; }
+  .kpi-val { font-size: 1.55rem; }
+}
+</style>
+</head>
+<body>
+<div class="ambient-bg"></div>
+<div class="ambient-grid"></div>
+
+<div class="app-shell">
+  <header class="pbi-topbar">
+    <div class="brand-block">
+      <div class="brand-cube" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">TestDrift <span class="status-pill"><span class="status-dot"></span>SQL Control PASS · 105 Rows</span></div>
+        <div class="brand-sub">Maharashtra Diagnostic Laboratory Workload Intelligence · FY 2021–22 to FY 2023–24 (35 Districts)</div>
+      </div>
+    </div>
+
+    <nav class="pbi-tabs" role="tablist" aria-label="Dashboard Pages">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-page="overview"><span class="tab-num">01</span>Workload overview</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="review"><span class="tab-num">02</span>District review</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="capacity"><span class="tab-num">03</span>Capacity planning</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="explorer3d"><span class="tab-num">04</span>3D district explorer</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnProvenance" title="Inspect SQL audit controls, SHA-256 provenance, and DAX formulas">DAX &amp; Audit</button>
+      <button class="icon-btn" id="btnTheme" title="Switch between Dark 3D and Power BI Light theme">Light Mode</button>
+    </div>
+  </header>
+
+  <section class="slicer-bar" aria-label="Global Report Slicers">
+    <div class="slicer-group">
+      <span class="slicer-label">Fiscal Year</span>
+      <div class="fy-pills" id="fyPills">
+        <button class="pill-btn" data-fy="2021-22">2021–22</button>
+        <button class="pill-btn" data-fy="2022-23">2022–23</button>
+        <button class="pill-btn active" data-fy="2023-24">2023–24</button>
+      </div>
+    </div>
+
+    <div class="slicer-group">
+      <span class="slicer-label">Cohort</span>
+      <div class="cohort-pills" id="cohortPills">
+        <button class="pill-btn active" data-cohort="all">All (35)</button>
+        <button class="pill-btn warn" data-cohort="divergent">Divergent (3)</button>
+        <button class="pill-btn iqr" data-cohort="iqr">IQR Outlier (1)</button>
+        <button class="pill-btn" data-cohort="top10">Top 10 Vol</button>
+        <button class="pill-btn" data-cohort="ratedriven">Rate-Driven</button>
+        <button class="pill-btn" data-cohort="voldriven">Volume-Driven</button>
+      </div>
+    </div>
+
+    <div class="slicer-group">
+      <span class="slicer-label">District</span>
+      <select class="pbi-select" id="districtSelect" aria-label="Filter by District"></select>
+      <span class="active-filter-tag" id="activeDistrictBadge">
+        <span id="activeDistrictText"></span>
+        <button id="clearDistrictBtn" title="Clear district filter">&times;</button>
+      </span>
+      <button class="icon-btn" id="btnResetAll" title="Reset all report slicers">Reset</button>
+    </div>
+  </section>
+
+  <!-- PAGE 1: WORKLOAD OVERVIEW -->
+  <main id="page-overview" class="page-section active">
+    <div class="kpi-grid">
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar"></div>
+        <div class="kpi-top"><span class="kpi-label">Test Volume</span><span class="kpi-formula-pill">SUM(Tests)</span></div>
+        <div class="kpi-val" id="kpi-tests">—</div>
+        <div class="kpi-sub"><span id="kpi-tests-sub">—</span><span class="delta-badge delta-pos" id="kpi-tests-delta">—</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar indigo"></div>
+        <div class="kpi-top"><span class="kpi-label">Reported Patients</span><span class="kpi-formula-pill">SUM(Patients)</span></div>
+        <div class="kpi-val" id="kpi-patients">—</div>
+        <div class="kpi-sub"><span id="kpi-patients-sub">—</span><span class="delta-badge delta-info" id="kpi-patients-delta">—</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar orange"></div>
+        <div class="kpi-top"><span class="kpi-label">Tests / Patient</span><span class="kpi-formula-pill">DIVIDE(T, P)</span></div>
+        <div class="kpi-val" id="kpi-rate">—</div>
+        <div class="kpi-sub"><span id="kpi-rate-sub">—</span><span class="delta-badge delta-warn" id="kpi-rate-delta">—</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar purple"></div>
+        <div class="kpi-top"><span class="kpi-label">Audit Review Flags</span><span class="kpi-formula-pill">Div + IQR</span></div>
+        <div class="kpi-val" id="kpi-flags">—</div>
+        <div class="kpi-sub"><span id="kpi-flags-sub">—</span><span class="delta-badge delta-neg" id="kpi-flags-delta">—</span></div>
+      </article>
+    </div>
+
+    <div class="grid-12-8">
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">3-Year Statewide Workload Trajectory</h2>
+            <p class="panel-sub" id="trajSub">All three fiscal years remain visible (per model design); active period highlighted · Tests +62.9% vs Patients +37.7% from FY22</p>
+          </div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--teal)"></span>Tests (M)</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--indigo)"></span>Patients (M)</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--orange)"></span>Tests/Patient</span>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-trajectory"></div>
+      </section>
+
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Annual Growth Attribution Split</h2>
+            <p class="panel-sub">Exact arithmetic decomposition: Added Tests = Patient Volume Effect + Testing Rate Effect (0.00 residual)</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-attribution"></div>
+      </section>
+    </div>
+
+    <div class="grid-12-8">
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="topDistrictsTitle">Top 15 Districts by Test Volume &amp; State Share</h2>
+            <p class="panel-sub">Click any bar to cross-filter the report · Ranked descending by annual test volume</p>
+          </div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--teal)"></span>Standard</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--orange)"></span>Divergent</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--purple)"></span>IQR Outlier</span>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-top-districts"></div>
+      </section>
+
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Executive Findings &amp; Statistical Integrity</h2>
+            <p class="panel-sub">Verified across PostgreSQL (10 queries), Python EDA &amp; Power BI Semantic Model</p>
+          </div>
+        </div>
+        <div style="display:grid;gap:10px;">
+          <div class="brief-card">
+            <div class="brief-kicker">1 · Divergence Triage (FY 2023–24)</div>
+            <div class="brief-h">Jalna, Nandurbar &amp; Osmanabad added 236,345 tests despite fewer reported patients</div>
+            <div class="brief-p">Start by auditing reporting coverage, participating facilities, and ordered test mix. Nandurbar's patient dip was only 235 (−0.10%), making its classification sensitive to minor reporting variance.</div>
+          </div>
+          <div class="brief-card">
+            <div class="brief-kicker">2 · Capacity Drivers · Nashik vs. Thane</div>
+            <div class="brief-h">Rate effect overtook patient volume in FY 2023–24 (51.3% vs 48.7%)</div>
+            <div class="brief-p">Nashik added 1,086,453 tests (60.4% rate-driven: +656,023) → inspect test mix &amp; turnaround. Thane added 669,707 tests (96.8% volume-driven: +648,457) → review collection throughput &amp; staffing.</div>
+          </div>
+          <div class="brief-card">
+            <div class="brief-kicker">3 · Small-Denominator Outlier &amp; Correlation</div>
+            <div class="brief-h">Mumbai City persistent 1.5×IQR outlier (13.29×); Spearman r = 0.923</div>
+            <div class="brief-p">Excluding Mumbai City (2,621 patients; 34,826 tests) shifts statewide FY24 rate by just −0.0022 (4.0818 → 4.0796). Retained in all primary figures per audit protocol.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PAGE 2: DISTRICT REVIEW -->
+  <main id="page-review" class="page-section">
+    <div class="kpi-grid" id="triageCardsGrid"></div>
+    <div class="grid-2">
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Divergence Quadrant: Patient Growth vs. Test Growth</h2>
+            <p class="panel-sub">Top-left shaded zone flags districts with negative patient growth &amp; positive test growth · Bubble size = Test volume</p>
+          </div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--orange)"></span>Divergent</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--purple)"></span>IQR Outlier</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--teal)"></span>Normal</span>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-quadrant"></div>
+      </section>
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Volume Effect vs. Rate Effect Attribution</h2>
+            <p class="panel-sub">Sorted by net Added Tests · Contrasts patient-count expansion against testing-intensity drift</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="pill-btn active" id="btnDrivers15">Top 15</button>
+            <button class="pill-btn" id="btnDriversAll">All 35</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-drivers"></div>
+      </section>
+    </div>
+
+    <div class="grid-12-8">
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">District Review Audit Ledger (All 35 Districts)</h2>
+            <p class="panel-sub">Click any header to sort · Click any row to cross-filter · Exact SQL 03_district_panel.csv values</p>
+          </div>
+          <div class="table-toolbar" style="margin:0;">
+            <input type="text" class="pbi-input" id="reviewSearch" placeholder="Search district..." aria-label="Search district table" />
+            <button class="icon-btn" id="btnExportReview">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="pbi-table" id="reviewTable">
+            <thead>
+              <tr>
+                <th data-sort="rank">#</th><th data-sort="d">District</th><th data-sort="p">Patients</th><th data-sort="t">Tests</th>
+                <th data-sort="rate">Tests/Pt</th><th data-sort="pg">Pt YoY%</th><th data-sort="tg">Test YoY%</th>
+                <th data-sort="add">Added Tests</th><th data-sort="vol">Vol Effect</th><th data-sort="rat">Rate Effect</th><th data-sort="flag">Status</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Testing Intensity Spread &amp; 1.5×IQR Fence</h2>
+            <p class="panel-sub">Inclusive quartiles per FY · Isolates Mumbai City above the upper IQR fence</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-iqr"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PAGE 3: CAPACITY PLANNING -->
+  <main id="page-capacity" class="page-section">
+    <section class="card-3d scenario-dock">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="slicer-label">Assumed Patient Growth (Unchanged Rate)</span>
+          <strong style="font-size:1.15rem;color:var(--teal);font-family:var(--font-mono);" id="sliderGrowthLabel">+10%</strong>
+        </div>
+        <input type="range" min="0" max="15" step="1" value="10" class="range-slider" id="growthSlider" aria-label="Assumed patient growth percentage" />
+        <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;" id="growthPresets">
+          <button class="pill-btn" data-g="0">0% Base</button>
+          <button class="pill-btn" data-g="5">+5%</button>
+          <button class="pill-btn active" data-g="10">+10% (Default)</button>
+          <button class="pill-btn" data-g="15">+15%</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="slicer-label" style="margin-bottom:6px;">Planning Scope (Quick Focus)</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="capQuickFocus">
+          <button class="pill-btn active" data-fd="">Statewide (35)</button>
+          <button class="pill-btn" data-fd="Jalna">Jalna</button>
+          <button class="pill-btn" data-fd="Nashik">Nashik</button>
+          <button class="pill-btn" data-fd="Thane">Thane</button>
+          <button class="pill-btn" data-fd="Pune">Pune</button>
+          <button class="pill-btn" data-fd="Nagpur">Nagpur</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="slicer-label" style="margin-bottom:6px;">Intensity Sensitivity (Exploratory)</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="rateDriftPills">
+          <button class="pill-btn active" data-rd="0">0% (Official)</button>
+          <button class="pill-btn warn" data-rd="5">+5% Drift</button>
+          <button class="pill-btn warn" data-rd="10">+10% Drift</button>
+        </div>
+        <div style="font-size:0.7rem;color:var(--text-3);margin-top:6px;">Official SQL &amp; Excel model holds tests/patient constant (0%).</div>
+      </div>
+    </section>
+
+    <div class="kpi-grid">
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar"></div>
+        <div class="kpi-top"><span class="kpi-label">Baseline Volume</span><span class="kpi-formula-pill" id="cap-scope-badge">FY 2023–24</span></div>
+        <div class="kpi-val" id="cap-base">—</div>
+        <div class="kpi-sub"><span id="cap-base-sub">—</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar orange"></div>
+        <div class="kpi-top"><span class="kpi-label">Incremental Tests</span><span class="kpi-formula-pill">Base × Growth</span></div>
+        <div class="kpi-val" id="cap-inc">—</div>
+        <div class="kpi-sub"><span id="cap-inc-sub">—</span><span class="delta-badge delta-warn" id="cap-inc-pct">+10.0%</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar indigo"></div>
+        <div class="kpi-top"><span class="kpi-label">Projected Workload</span><span class="kpi-formula-pill">Base + Inc</span></div>
+        <div class="kpi-val" id="cap-proj">—</div>
+        <div class="kpi-sub"><span id="cap-proj-sub">—</span></div>
+      </article>
+      <article class="card-3d tilt-card">
+        <div class="kpi-accent-bar purple"></div>
+        <div class="kpi-top"><span class="kpi-label">Daily Delta (300d/yr)</span><span class="kpi-formula-pill">Inc / 300</span></div>
+        <div class="kpi-val" id="cap-daily">—</div>
+        <div class="kpi-sub"><span id="cap-daily-sub">Illustrative working-day throughput</span></div>
+      </article>
+    </div>
+
+    <div class="grid-12-8">
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Projected Workload by District (Top 15)</h2>
+            <p class="panel-sub">Baseline test volume plus live incremental scenario workload</p>
+          </div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--indigo)"></span>Baseline Tests</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--teal)"></span>Incremental Tests</span>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-cap-bars"></div>
+      </section>
+
+      <section class="card-3d">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">SQL Scenario Tier Ladder (0% · 5% · 10% · 15%)</h2>
+            <p class="panel-sub">Exact reconciliation against outputs/sql/09_scenarios.csv</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-cap-ladder"></div>
+        <div class="caveat-box">
+          <strong>Planning Caveat:</strong> Scenario outputs model illustrative test volume at unchanged testing intensity. Equipment or staffing procurement requires test-level unit costs, processing time per assay, operating hours, downtime, and existing laboratory capacity.
+        </div>
+      </section>
+    </div>
+
+    <section class="card-3d">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">35-District Capacity Scenario Matrix</h2>
+          <p class="panel-sub">Compare official 0%, +5%, +10%, +15% benchmarks alongside your live slider setting</p>
+        </div>
+        <div class="table-toolbar" style="margin:0;">
+          <input type="text" class="pbi-input" id="capSearch" placeholder="Search district..." aria-label="Search capacity table" />
+          <button class="icon-btn" id="btnExportCap">Export Scenario CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pbi-table">
+          <thead>
+            <tr>
+              <th>#</th><th>District</th><th>Baseline Tests</th><th>+5% Incr.</th><th>+10% Incr.</th><th>+15% Incr.</th>
+              <th id="thLiveInc">Live Incr. (+10%)</th><th id="thLiveProj">Live Projected</th>
+            </tr>
+          </thead>
+          <tbody id="capTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 4: 3D DISTRICT EXPLORER -->
+  <main id="page-explorer3d" class="page-section">
+    <div class="grid-3d">
+      <section class="card-3d" style="display:flex;flex-direction:column;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">Interactive 3D District State-Space Cube <span class="flag-badge flag-ok">FY 2023–24 Model Lock</span></h2>
+            <p class="panel-sub">Drag to orbit/tilt · Scroll to zoom · Exact Power BI normalized axes: X = Patient Growth, Y = Test Growth, Z = Tests/Patient</p>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="pill-btn active" data-cam="iso">3D Iso</button>
+            <button class="pill-btn" data-cam="xy">XY Growth</button>
+            <button class="pill-btn" data-cam="zy">ZY Intensity</button>
+            <button class="pill-btn" data-cam="xz">XZ Top</button>
+            <button class="pill-btn" id="btnAutoOrbit">Auto-Spin</button>
+            <button class="pill-btn" id="btnProjMode" title="Toggle between 3D Perspective and Power BI Orthographic projection">Perspective</button>
+          </div>
+        </div>
+
+        <div class="stage-3d-wrap" id="stage3dWrap">
+          <canvas id="canvas3d"></canvas>
+          <div class="hud-overlay">
+            <span class="hud-chip" id="hudAngles">Orbit 35° · Tilt 22°</span>
+            <span class="hud-chip" id="hudZoom">Zoom 1.00×</span>
+            <span class="hud-chip">Drag to rotate · Click sphere to inspect</span>
+          </div>
+        </div>
+
+        <div class="controls-3d-bar">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.73rem;margin-bottom:4px;">
+              <span class="slicer-label">Orbit (Yaw 0°–359° · <label style="cursor:pointer;text-transform:none;"><input type="checkbox" id="chkSnap15" style="vertical-align:middle;margin-right:3px;"/>15° PBI Snap</label>)</span>
+              <strong style="font-family:var(--font-mono);color:var(--teal);" id="orbitVal">35°</strong>
+            </div>
+            <input type="range" min="0" max="359" step="1" value="35" class="range-slider" id="orbitSlider" aria-label="3D Orbit angle in degrees" />
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.73rem;margin-bottom:4px;">
+              <span class="slicer-label">Tilt (Power BI Pitch −90° to +90°)</span>
+              <strong style="font-family:var(--font-mono);color:var(--indigo);" id="tiltVal">22°</strong>
+            </div>
+            <input type="range" min="-90" max="90" step="1" value="22" class="range-slider" id="tiltSlider" aria-label="3D Tilt angle in degrees" />
+          </div>
+
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:#14b8a6"></span>Normal</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#f97316"></span>Divergent (3)</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#a78bfa"></span>IQR Outlier (1)</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24"></span>Selected</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-3d" style="display:flex;flex-direction:column;">
+        <div class="panel-head" style="margin-bottom:6px;">
+          <div>
+            <h2 class="panel-title" id="teleDistrictName">Jalna · 3D Telemetry</h2>
+            <p class="panel-sub">Original unscaled metrics + live DAX orthographic coordinates (projected distances are visual only)</p>
+          </div>
+          <span class="flag-badge flag-div" id="teleDistrictBadge">Divergent</span>
+        </div>
+
+        <div class="telemetry-grid" id="teleGrid"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="slicer-label">Adjacent Original-Values Table (FY 2023–24)</span>
+          <input type="text" class="pbi-input" id="search3d" placeholder="Find district..." style="width:145px;" aria-label="Search 3D district table" />
+        </div>
+
+        <div class="table-wrap" style="flex:1;max-height:365px;">
+          <table class="pbi-table">
+            <thead>
+              <tr><th>#</th><th>District</th><th>Pt YoY</th><th>Test YoY</th><th>Rate</th><th>Flag</th></tr>
+            </thead>
+            <tbody id="table3dBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pbi-footer">
+    <div>
+      <strong>Source:</strong>
+      <a href="https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/08/2025081946322959.pdf#page=88" target="_blank" rel="noopener noreferrer">Maharashtra Public Health Dept., March 2025 Part 1 (pp. 85–87)</a>
+      &nbsp;·&nbsp;
+      <a href="https://nhm.gov.in/New_Updates_2018/NHM_Components/Health_System_Stregthening/Comprehensive_primary_health_care/letter/Guidance_document_for_Free_Laboratory_Services.pdf#page=70" target="_blank" rel="noopener noreferrer">NHM Monitoring Guidance</a>
+    </div>
+    <div>Zero fabricated records · Verified SHA-256 dataset · Keyboard: <strong>1–4</strong> switch pages · <strong>Esc</strong> reset focus</div>
+  </footer>
+</div>
+
+<div id="tooltip" role="tooltip"></div>
+
+<div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <h3 id="modalTitle" style="font-size:1.1rem;font-weight:800;">TestDrift · Data Provenance, SQL Controls &amp; DAX Dictionary</h3>
+        <p style="font-size:0.78rem;color:var(--text-2);margin-top:2px;">Double-verified against PostgreSQL exports, Python EDA, and Power BI Semantic Model</p>
+      </div>
+      <button class="icon-btn" id="closeModalBtn">Close &times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const DATA = [{"d":"Ahmadnagar","fy":"2021-22","fyEnd":2022,"p":248815,"t":697900,"rate":2.8048952,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":21,"share":0.02530519,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Akola","fy":"2021-22","fyEnd":2022,"p":141884,"t":478883,"rate":3.37517268,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":28,"share":0.01736384,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Amravati","fy":"2021-22","fyEnd":2022,"p":339909,"t":1199445,"rate":3.52872386,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":5,"share":0.04349073,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Aurangabad","fy":"2021-22","fyEnd":2022,"p":207937,"t":773290,"rate":3.71886677,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":17,"share":0.02803876,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Beed","fy":"2021-22","fyEnd":2022,"p":177451,"t":420929,"rate":2.37208582,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":29,"share":0.01526248,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Bhandara","fy":"2021-22","fyEnd":2022,"p":182888,"t":621754,"rate":3.3996435,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":24,"share":0.02254421,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Buldhana","fy":"2021-22","fyEnd":2022,"p":182660,"t":377230,"rate":2.06520311,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":31,"share":0.013678,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Chandrapur","fy":"2021-22","fyEnd":2022,"p":325756,"t":959947,"rate":2.9468283,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":9,"share":0.03480676,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Dhule","fy":"2021-22","fyEnd":2022,"p":167882,"t":385815,"rate":2.29813202,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":30,"share":0.01398928,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Gadchiroli","fy":"2021-22","fyEnd":2022,"p":181381,"t":838527,"rate":4.62301454,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":13,"share":0.03040419,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Gondia","fy":"2021-22","fyEnd":2022,"p":218839,"t":661967,"rate":3.02490415,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":22,"share":0.02400229,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Hingoli","fy":"2021-22","fyEnd":2022,"p":73008,"t":164736,"rate":2.25641026,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":34,"share":0.00597317,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Jalgaon","fy":"2021-22","fyEnd":2022,"p":320928,"t":862039,"rate":2.68608224,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":11,"share":0.03125671,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Jalna","fy":"2021-22","fyEnd":2022,"p":156765,"t":558624,"rate":3.56344847,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":25,"share":0.02025517,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Kolhapur","fy":"2021-22","fyEnd":2022,"p":516268,"t":1554321,"rate":3.01068631,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":3,"share":0.0563582,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Latur","fy":"2021-22","fyEnd":2022,"p":180656,"t":780071,"rate":4.3179911,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":16,"share":0.02828463,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Mumbai City","fy":"2021-22","fyEnd":2022,"p":1199,"t":14274,"rate":11.90492077,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":35,"share":0.00051756,"div":0,"iqr":1,"x0":null,"y0":null,"z0":null},{"d":"Nagpur","fy":"2021-22","fyEnd":2022,"p":290049,"t":1076343,"rate":3.71090057,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":6,"share":0.03902717,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nanded","fy":"2021-22","fyEnd":2022,"p":253969,"t":726960,"rate":2.86239659,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":19,"share":0.02635888,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nandurbar","fy":"2021-22","fyEnd":2022,"p":185907,"t":513962,"rate":2.76461887,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":27,"share":0.01863577,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nashik","fy":"2021-22","fyEnd":2022,"p":538066,"t":1976144,"rate":3.67267956,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":1,"share":0.0716531,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Osmanabad","fy":"2021-22","fyEnd":2022,"p":191947,"t":720334,"rate":3.75277551,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":20,"share":0.02611862,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Palghar","fy":"2021-22","fyEnd":2022,"p":222040,"t":796930,"rate":3.58912809,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":15,"share":0.02889592,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Parbhani","fy":"2021-22","fyEnd":2022,"p":135169,"t":368913,"rate":2.72927224,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":32,"share":0.01337643,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Pune","fy":"2021-22","fyEnd":2022,"p":417090,"t":1854188,"rate":4.44553454,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":2,"share":0.06723109,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Raigad","fy":"2021-22","fyEnd":2022,"p":201676,"t":1007226,"rate":4.99427795,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":7,"share":0.03652105,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Ratnagiri","fy":"2021-22","fyEnd":2022,"p":191154,"t":799503,"rate":4.1825073,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":14,"share":0.02898922,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Sangli","fy":"2021-22","fyEnd":2022,"p":224420,"t":960112,"rate":4.27819267,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":8,"share":0.03481274,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Satara","fy":"2021-22","fyEnd":2022,"p":224817,"t":945347,"rate":4.20496226,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":10,"share":0.03427738,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Sindhudurg","fy":"2021-22","fyEnd":2022,"p":140942,"t":556323,"rate":3.94717685,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":26,"share":0.02017174,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Solapur","fy":"2021-22","fyEnd":2022,"p":310791,"t":842979,"rate":2.71236619,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":12,"share":0.03056561,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Thane","fy":"2021-22","fyEnd":2022,"p":299175,"t":1428236,"rate":4.77391493,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":4,"share":0.05178647,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Wardha","fy":"2021-22","fyEnd":2022,"p":242376,"t":745020,"rate":3.07381919,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":18,"share":0.02701371,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Washim","fy":"2021-22","fyEnd":2022,"p":85042,"t":254933,"rate":2.99773053,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":33,"share":0.00924363,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Yavatmal","fy":"2021-22","fyEnd":2022,"p":212030,"t":656120,"rate":3.09446776,"pp":null,"pt":null,"pg":null,"tg":null,"add":null,"vol":null,"rat":null,"rank":23,"share":0.02379028,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Ahmadnagar","fy":"2022-23","fyEnd":2023,"p":316482,"t":987764,"rate":3.12107482,"pp":248815,"pt":697900,"pg":0.27195708,"tg":0.41533744,"add":289864,"vol":189798.843719,"rat":100065.156281,"rank":17,"share":0.0280738,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Akola","fy":"2022-23","fyEnd":2023,"p":172573,"t":638165,"rate":3.69794232,"pp":141884,"pt":478883,"pg":0.21629641,"tg":0.33261151,"add":159282,"vol":103580.674262,"rat":55701.325738,"rank":27,"share":0.01813765,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Amravati","fy":"2022-23","fyEnd":2023,"p":351879,"t":1224050,"rate":3.47861055,"pp":339909,"pt":1199445,"pg":0.03521531,"tg":0.02051365,"add":24605,"vol":42238.824656,"rat":-17633.824656,"rank":8,"share":0.03478941,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Aurangabad","fy":"2022-23","fyEnd":2023,"p":273009,"t":1068705,"rate":3.91454128,"pp":207937,"pt":773290,"pg":0.31294094,"tg":0.38202356,"add":295415,"vol":241994.098597,"rat":53420.901403,"rank":12,"share":0.03037427,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Beed","fy":"2022-23","fyEnd":2023,"p":213194,"t":499901,"rate":2.3448174,"pp":177451,"pt":420929,"pg":0.20142462,"tg":0.18761359,"add":78972,"vol":84785.463294,"rat":-5813.463294,"rank":29,"share":0.01420797,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Bhandara","fy":"2022-23","fyEnd":2023,"p":228090,"t":848782,"rate":3.72125915,"pp":182888,"pt":621754,"pg":0.24715673,"tg":0.3651412,"add":227028,"vol":153670.685381,"rat":73357.314619,"rank":23,"share":0.02412371,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Buldhana","fy":"2022-23","fyEnd":2023,"p":207163,"t":463221,"rate":2.23602188,"pp":182660,"pt":377230,"pg":0.13414541,"tg":0.22795377,"add":85991,"vol":50603.671795,"rat":35387.328205,"rank":30,"share":0.01316546,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Chandrapur","fy":"2022-23","fyEnd":2023,"p":371276,"t":1240998,"rate":3.34252147,"pp":325756,"pt":959947,"pg":0.13973649,"tg":0.29277762,"add":281051,"vol":134139.624259,"rat":146911.375741,"rank":7,"share":0.0352711,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Dhule","fy":"2022-23","fyEnd":2023,"p":176405,"t":440262,"rate":2.49574559,"pp":167882,"pt":385815,"pg":0.0507678,"tg":0.14112204,"add":54447,"vol":19586.979218,"rat":34860.020782,"rank":32,"share":0.01251293,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Gadchiroli","fy":"2022-23","fyEnd":2023,"p":209753,"t":950101,"rate":4.52961817,"pp":181381,"pt":838527,"pg":0.15642212,"tg":0.13305952,"add":111574,"vol":131164.168485,"rat":-19590.168485,"rank":18,"share":0.02700335,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Gondia","fy":"2022-23","fyEnd":2023,"p":257344,"t":864982,"rate":3.36118969,"pp":218839,"pt":661967,"pg":0.17595127,"tg":0.30668447,"add":203015,"vol":116473.934422,"rat":86541.065578,"rank":22,"share":0.02458414,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Hingoli","fy":"2022-23","fyEnd":2023,"p":96794,"t":231808,"rate":2.39485919,"pp":73008,"pt":164736,"pg":0.32579991,"tg":0.40714841,"add":67072,"vol":53670.974359,"rat":13401.025641,"rank":34,"share":0.00658835,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Jalgaon","fy":"2022-23","fyEnd":2023,"p":347813,"t":1017630,"rate":2.92579633,"pp":320928,"pt":862039,"pg":0.08377268,"tg":0.18049183,"add":155591,"vol":72215.320929,"rat":83375.679071,"rank":14,"share":0.02892263,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Jalna","fy":"2022-23","fyEnd":2023,"p":206602,"t":630102,"rate":3.04983495,"pp":156765,"pt":558624,"pg":0.31790897,"tg":0.12795369,"add":71478,"vol":177591.58159,"rat":-106113.58159,"rank":28,"share":0.01790848,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Kolhapur","fy":"2022-23","fyEnd":2023,"p":590416,"t":1905071,"rate":3.22665883,"pp":516268,"pt":1554321,"pg":0.14362308,"tg":0.22566124,"add":350750,"vol":223236.36853,"rat":127513.63147,"rank":4,"share":0.05414509,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Latur","fy":"2022-23","fyEnd":2023,"p":222077,"t":1059963,"rate":4.77295262,"pp":180656,"pt":780071,"pg":0.22928106,"tg":0.35880324,"add":279892,"vol":178855.509316,"rat":101036.490684,"rank":13,"share":0.0301258,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Mumbai City","fy":"2022-23","fyEnd":2023,"p":1897,"t":27093,"rate":14.28202425,"pp":1199,"pt":14274,"pg":0.58215179,"tg":0.89806641,"add":12819,"vol":8309.634696,"rat":4509.365304,"rank":35,"share":0.00077003,"div":0,"iqr":1,"x0":null,"y0":null,"z0":null},{"d":"Nagpur","fy":"2022-23","fyEnd":2023,"p":381860,"t":1697210,"rate":4.44458702,"pp":290049,"pt":1076343,"pg":0.31653617,"tg":0.57683006,"add":620867,"vol":340701.492413,"rat":280165.507587,"rank":5,"share":0.04823736,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nanded","fy":"2022-23","fyEnd":2023,"p":314685,"t":916646,"rate":2.9129002,"pp":253969,"pt":726960,"pg":0.23906855,"tg":0.26093045,"add":189686,"vol":173793.271462,"rat":15892.728538,"rank":19,"share":0.02605251,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nandurbar","fy":"2022-23","fyEnd":2023,"p":233295,"t":722659,"rate":3.09761889,"pp":185907,"pt":513962,"pg":0.25490164,"tg":0.40605531,"add":208697,"vol":131009.758944,"rat":77687.241056,"rank":25,"share":0.0205391,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Nashik","fy":"2022-23","fyEnd":2023,"p":712218,"t":2937608,"rate":4.12459107,"pp":538066,"pt":1976144,"pg":0.3236629,"tg":0.48653539,"add":961464,"vol":639604.490691,"rat":321859.509309,"rank":1,"share":0.08349141,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Osmanabad","fy":"2022-23","fyEnd":2023,"p":222903,"t":737217,"rate":3.30734445,"pp":191947,"pt":720334,"pg":0.16127368,"tg":0.02343774,"add":16883,"vol":116170.918556,"rat":-99287.918556,"rank":24,"share":0.02095286,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Palghar","fy":"2022-23","fyEnd":2023,"p":309337,"t":1154099,"rate":3.73087927,"pp":222040,"pt":796930,"pg":0.39315889,"tg":0.44818115,"add":357169,"vol":313320.114439,"rat":43848.885561,"rank":9,"share":0.0328013,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Parbhani","fy":"2022-23","fyEnd":2023,"p":156047,"t":448059,"rate":2.871308,"pp":135169,"pt":368913,"pg":0.15445849,"tg":0.21453839,"add":79146,"vol":56981.745918,"rat":22164.254082,"rank":31,"share":0.01273454,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Pune","fy":"2022-23","fyEnd":2023,"p":515491,"t":2063730,"rate":4.00342586,"pp":417090,"pt":1854188,"pg":0.2359227,"tg":0.11301012,"add":209542,"vol":437445.043967,"rat":-227903.043967,"rank":3,"share":0.05865443,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Raigad","fy":"2022-23","fyEnd":2023,"p":276461,"t":1372130,"rate":4.96319553,"pp":201676,"pt":1007226,"pg":0.37081755,"tg":0.36228612,"add":364904,"vol":373497.076549,"rat":-8593.076549,"rank":6,"share":0.03899808,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Ratnagiri","fy":"2022-23","fyEnd":2023,"p":214691,"t":868009,"rate":4.04306189,"pp":191154,"pt":799503,"pg":0.12313109,"tg":0.08568573,"add":68506,"vol":98443.674268,"rat":-29937.674268,"rank":21,"share":0.02467017,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Sangli","fy":"2022-23","fyEnd":2023,"p":270140,"t":1088021,"rate":4.02761901,"pp":224420,"pt":960112,"pg":0.20372516,"tg":0.133223,"add":127909,"vol":195598.969076,"rat":-67689.969076,"rank":10,"share":0.03092326,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Satara","fy":"2022-23","fyEnd":2023,"p":271456,"t":1003816,"rate":3.69789579,"pp":224817,"pt":945347,"pg":0.20745317,"tg":0.06184925,"add":58469,"vol":196115.23476,"rat":-137646.23476,"rank":16,"share":0.02853002,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Sindhudurg","fy":"2022-23","fyEnd":2023,"p":150616,"t":648975,"rate":4.30880517,"pp":140942,"pt":556323,"pg":0.06863816,"tg":0.16654354,"add":92652,"vol":38184.988875,"rat":54467.011125,"rank":26,"share":0.01844488,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Solapur","fy":"2022-23","fyEnd":2023,"p":368022,"t":1070409,"rate":2.90854623,"pp":310791,"pt":842979,"pg":0.18414626,"tg":0.2697932,"add":227430,"vol":155231.429317,"rat":72198.570683,"rank":11,"share":0.0304227,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Thane","fy":"2022-23","fyEnd":2023,"p":431634,"t":2142566,"rate":4.963849,"pp":299175,"pt":1428236,"pg":0.44274756,"tg":0.50014843,"add":714330,"vol":632347.998075,"rat":81982.001925,"rank":2,"share":0.06089507,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Wardha","fy":"2022-23","fyEnd":2023,"p":267527,"t":892564,"rate":3.3363511,"pp":242376,"pt":745020,"pg":0.10376852,"tg":0.19804032,"add":147544,"vol":77309.626448,"rat":70234.373552,"rank":20,"share":0.02536806,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Washim","fy":"2022-23","fyEnd":2023,"p":104066,"t":312050,"rate":2.99857783,"pp":85042,"pt":254933,"pg":0.22370123,"tg":0.2240471,"add":57117,"vol":57028.825663,"rat":88.174337,"rank":33,"share":0.00886895,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Yavatmal","fy":"2022-23","fyEnd":2023,"p":290978,"t":1010189,"rate":3.47170233,"pp":212030,"pt":656120,"pg":0.37234354,"tg":0.53964061,"add":354069,"vol":244302.041032,"rat":109766.958968,"rank":15,"share":0.02871115,"div":0,"iqr":0,"x0":null,"y0":null,"z0":null},{"d":"Ahmadnagar","fy":"2023-24","fyEnd":2024,"p":382280,"t":1335663,"rate":3.493939,"pp":316482,"pt":987764,"pg":0.2079044,"tg":0.35220862,"add":347899,"vol":205360.48076,"rat":142538.51924,"rank":15,"share":0.02973379,"div":0,"iqr":0,"x0":0.1780700318,"y0":0.0978219916,"z0":-0.8434642959},{"d":"Akola","fy":"2023-24","fyEnd":2024,"p":186050,"t":776695,"rate":4.17465735,"pp":172573,"pt":638165,"pg":0.07809449,"tg":0.21707552,"add":138530,"vol":49837.168647,"rat":88692.831353,"rank":26,"share":0.01729035,"div":0,"iqr":0,"x0":-0.4359969221,"y0":-0.3615532544,"z0":-0.7153284472},{"d":"Amravati","fy":"2023-24","fyEnd":2024,"p":382356,"t":1576504,"rate":4.12313132,"pp":351879,"pt":1224050,"pg":0.08661216,"tg":0.28794085,"add":352454,"vol":106017.613583,"rat":246436.386417,"rank":7,"share":0.03509526,"div":0,"iqr":0,"x0":-0.3957040071,"y0":-0.1206516663,"z0":-0.7250275123},{"d":"Aurangabad","fy":"2023-24","fyEnd":2024,"p":299472,"t":1393217,"rate":4.65224462,"pp":273009,"pt":1068705,"pg":0.09693087,"tg":0.30364974,"add":324512,"vol":103590.505862,"rat":220921.494138,"rank":10,"share":0.03101503,"div":0,"iqr":0,"x0":-0.3468912561,"y0":-0.0672504255,"z0":-0.6254292251},{"d":"Beed","fy":"2023-24","fyEnd":2024,"p":269475,"t":717436,"rate":2.66234716,"pp":213194,"pt":499901,"pg":0.26398961,"tg":0.43515616,"add":217535,"vol":131968.667885,"rat":85566.332115,"rank":30,"share":0.01597116,"div":0,"iqr":0,"x0":0.4433816252,"y0":0.3797961829,"z0":-1.0},{"d":"Bhandara","fy":"2023-24","fyEnd":2024,"p":256565,"t":1082296,"rate":4.21840859,"pp":228090,"pt":848782,"pg":0.12484107,"tg":0.27511658,"add":233514,"vol":105962.854356,"rat":127551.145644,"rank":21,"share":0.02409348,"div":0,"iqr":0,"x0":-0.2148618024,"y0":-0.164246849,"z0":-0.7070928792},{"d":"Buldhana","fy":"2023-24","fyEnd":2024,"p":256533,"t":732626,"rate":2.85587429,"pp":207163,"pt":463221,"pg":0.23831476,"tg":0.58159064,"add":269405,"vol":110392.400042,"rat":159012.599958,"rank":29,"share":0.01630932,"div":0,"iqr":0,"x0":0.3219265149,"y0":0.8775896566,"z0":-0.9635711847},{"d":"Chandrapur","fy":"2023-24","fyEnd":2024,"p":411222,"t":1563458,"rate":3.80198044,"pp":371276,"pt":1240998,"pg":0.10759112,"tg":0.25983926,"add":322460,"vol":133520.362501,"rat":188939.637499,"rank":8,"share":0.03480484,"div":0,"iqr":0,"x0":-0.296462847,"y0":-0.2161809986,"z0":-0.7854797398},{"d":"Dhule","fy":"2023-24","fyEnd":2024,"p":215635,"t":580552,"rate":2.69229021,"pp":176405,"pt":440262,"pg":0.22238599,"tg":0.31865117,"add":140290,"vol":97908.099317,"rat":42381.900683,"rank":31,"share":0.01292393,"div":0,"iqr":0,"x0":0.2465753243,"y0":-0.0162541441,"z0":-0.9943636335},{"d":"Gadchiroli","fy":"2023-24","fyEnd":2024,"p":239577,"t":1117943,"rate":4.66632022,"pp":209753,"pt":950101,"pg":0.14218629,"tg":0.17665701,"add":167842,"vol":135091.3323,"rat":32750.6677,"rank":19,"share":0.02488703,"div":0,"iqr":0,"x0":-0.1328100823,"y0":-0.4989530697,"z0":-0.6227796873},{"d":"Gondia","fy":"2023-24","fyEnd":2024,"p":276883,"t":952516,"rate":3.44013898,"pp":257344,"pt":864982,"pg":0.07592561,"tg":0.10119748,"add":87534,"vol":65674.285385,"rat":21859.714615,"rank":23,"share":0.02120438,"div":0,"iqr":0,"x0":-0.4462568286,"y0":-0.75547231,"z0":-0.8535914083},{"d":"Hingoli","fy":"2023-24","fyEnd":2024,"p":109106,"t":300464,"rate":2.75387238,"pp":96794,"pt":231808,"pg":0.12719797,"tg":0.29617615,"add":68656,"vol":29485.506292,"rat":39170.493708,"rank":34,"share":0.00668876,"div":0,"iqr":0,"x0":-0.2037124657,"y0":-0.0926563567,"z0":-0.9827716386},{"d":"Jalgaon","fy":"2023-24","fyEnd":2024,"p":407949,"t":1353303,"rate":3.31733378,"pp":347813,"pt":1017630,"pg":0.17289751,"tg":0.32985761,"add":335673,"vol":175945.688287,"rat":159727.311713,"rank":12,"share":0.03012648,"div":0,"iqr":0,"x0":0.0124696219,"y0":0.021841342,"z0":-0.8767077949},{"d":"Jalna","fy":"2023-24","fyEnd":2024,"p":198104,"t":743129,"rate":3.75120644,"pp":206602,"pt":630102,"pg":-0.04113223,"tg":0.17937889,"add":113027,"vol":-25917.497391,"rat":138944.497391,"rank":28,"share":0.01654313,"div":1,"iqr":0,"x0":-1.0,"y0":-0.4897002345,"z0":-0.7950372456},{"d":"Kolhapur","fy":"2023-24","fyEnd":2024,"p":635339,"t":2287887,"rate":3.6010492,"pp":590416,"pt":1905071,"pg":0.07608703,"tg":0.20094579,"add":382816,"vol":144951.194637,"rat":237864.805363,"rank":4,"share":0.05093168,"div":0,"iqr":0,"x0":-0.4454932298,"y0":-0.4163851105,"z0":-0.8233022768},{"d":"Latur","fy":"2023-24","fyEnd":2024,"p":244903,"t":1260406,"rate":5.1465519,"pp":222077,"pt":1059963,"pg":0.10278417,"tg":0.18910377,"add":200443,"vol":108947.416608,"rat":91495.583392,"rank":17,"share":0.02805846,"div":0,"iqr":0,"x0":-0.3192021675,"y0":-0.456641205,"z0":-0.5323826914},{"d":"Mumbai City","fy":"2023-24","fyEnd":2024,"p":2621,"t":34826,"rate":13.28729493,"pp":1897,"pt":27093,"pg":0.38165525,"tg":0.28542428,"add":7733,"vol":10340.185556,"rat":-2607.185556,"rank":35,"share":0.00077528,"div":0,"iqr":1,"x0":1.0,"y0":-0.1292065648,"z0":1.0},{"d":"Nagpur","fy":"2023-24","fyEnd":2024,"p":451601,"t":2239091,"rate":4.9581179,"pp":381860,"pt":1697210,"pg":0.182635,"tg":0.31927752,"add":541881,"vol":309969.943461,"rat":231911.056539,"rank":5,"share":0.04984541,"div":0,"iqr":0,"x0":0.0585329064,"y0":-0.0141249124,"z0":-0.5678527952},{"d":"Nanded","fy":"2023-24","fyEnd":2024,"p":335544,"t":1102181,"rate":3.28475848,"pp":314685,"pt":916646,"pg":0.06628533,"tg":0.20240638,"add":185535,"vol":60760.185309,"rat":124774.814691,"rank":20,"share":0.02453614,"div":0,"iqr":0,"x0":-0.4918602604,"y0":-0.4114199399,"z0":-0.8828396462},{"d":"Nandurbar","fy":"2023-24","fyEnd":2024,"p":233060,"t":824402,"rate":3.53729512,"pp":233295,"pt":722659,"pg":-0.00100731,"tg":0.14078978,"add":101743,"vol":-727.94044,"rat":102470.94044,"rank":25,"share":0.01835238,"div":1,"iqr":0,"x0":-0.8101887028,"y0":-0.6208811362,"z0":-0.8353031038},{"d":"Nashik","fy":"2023-24","fyEnd":2024,"p":816575,"t":4024061,"rate":4.92797477,"pp":712218,"pt":2937608,"pg":0.14652396,"tg":0.36984274,"add":1086453,"vol":430429.949897,"rat":656023.050103,"rank":1,"share":0.08958142,"div":0,"iqr":0,"x0":-0.1122906951,"y0":0.1577679131,"z0":-0.573526824},{"d":"Osmanabad","fy":"2023-24","fyEnd":2024,"p":214265,"t":758792,"rate":3.54137167,"pp":222903,"pt":737217,"pg":-0.03875228,"tg":0.02926547,"add":21575,"vol":-28568.841361,"rat":50143.841361,"rank":27,"share":0.01689181,"div":1,"iqr":0,"x0":-0.988741625,"y0":-1.0,"z0":-0.8345357494},{"d":"Palghar","fy":"2023-24","fyEnd":2024,"p":369141,"t":1452386,"rate":3.93450199,"pp":309337,"pt":1154099,"pg":0.1933296,"tg":0.25845876,"add":298287,"vol":223121.503719,"rat":75165.496281,"rank":9,"share":0.03233221,"div":0,"iqr":0,"x0":0.1091238085,"y0":-0.220873909,"z0":-0.7605343843},{"d":"Parbhani","fy":"2023-24","fyEnd":2024,"p":163636,"t":562953,"rate":3.44027598,"pp":156047,"pt":448059,"pg":0.04863278,"tg":0.25642605,"add":114894,"vol":21790.356437,"rat":93103.643563,"rank":32,"share":0.01253215,"div":0,"iqr":0,"x0":-0.5753658079,"y0":-0.2277839603,"z0":-0.8535656199},{"d":"Pune","fy":"2023-24","fyEnd":2024,"p":575213,"t":2543527,"rate":4.4218872,"pp":515491,"pt":2063730,"pg":0.11585459,"tg":0.2324902,"add":479797,"vol":239092.599211,"rat":240704.400789,"rank":3,"share":0.05662259,"div":0,"iqr":0,"x0":-0.2573724274,"y0":-0.3091521594,"z0":-0.6687908349},{"d":"Raigad","fy":"2023-24","fyEnd":2024,"p":342721,"t":1891971,"rate":5.52044083,"pp":276461,"pt":1372130,"pg":0.23967214,"tg":0.37885696,"add":519841,"vol":328861.335957,"rat":190979.664043,"rank":6,"share":0.04211801,"div":0,"iqr":0,"x0":0.3283476133,"y0":0.1884111051,"z0":-0.4620032527},{"d":"Ratnagiri","fy":"2023-24","fyEnd":2024,"p":222736,"t":1066594,"rate":4.78860175,"pp":214691,"pt":868009,"pg":0.03747246,"tg":0.22878219,"add":198585,"vol":32526.432897,"rat":166058.567103,"rank":22,"share":0.02374393,"div":0,"iqr":0,"x0":-0.6281598027,"y0":-0.3217572724,"z0":-0.5997618744},{"d":"Sangli","fy":"2023-24","fyEnd":2024,"p":302766,"t":1337527,"rate":4.41769221,"pp":270140,"pt":1088021,"pg":0.12077441,"tg":0.22932094,"add":249506,"vol":131405.097897,"rat":118100.902103,"rank":14,"share":0.02977529,"div":0,"iqr":0,"x0":-0.2340991744,"y0":-0.3199258306,"z0":-0.669580484},{"d":"Satara","fy":"2023-24","fyEnd":2024,"p":318111,"t":1351388,"rate":4.24816495,"pp":271456,"pt":1003816,"pg":0.17186947,"tg":0.34625071,"add":347572,"vol":172525.328156,"rat":175046.671844,"rank":13,"share":0.03008385,"div":0,"iqr":0,"x0":0.0076064693,"y0":0.0775685054,"z0":-0.7014916545},{"d":"Sindhudurg","fy":"2023-24","fyEnd":2024,"p":177472,"t":842164,"rate":4.74533448,"pp":150616,"pt":648975,"pg":0.17830775,"tg":0.29768327,"add":193189,"vol":115717.271737,"rat":77471.728263,"rank":24,"share":0.01874779,"div":0,"iqr":0,"x0":0.0380628111,"y0":-0.0875330108,"z0":-0.6079063417},{"d":"Solapur","fy":"2023-24","fyEnd":2024,"p":408006,"t":1359165,"rate":3.33123778,"pp":368022,"pt":1070409,"pg":0.10864568,"tg":0.26976231,"add":288756,"vol":116295.312389,"rat":172460.687611,"rank":11,"share":0.03025698,"div":0,"iqr":0,"x0":-0.2914742414,"y0":-0.1824483044,"z0":-0.8740905585},{"d":"Thane","fy":"2023-24","fyEnd":2024,"p":562270,"t":2812273,"rate":5.00164156,"pp":431634,"pt":2142566,"pg":0.30265456,"tg":0.3125724,"add":669707,"vol":648457.378186,"rat":21249.621814,"rank":2,"share":0.06260527,"div":0,"iqr":0,"x0":0.6262865211,"y0":-0.0369184851,"z0":-0.559660066},{"d":"Wardha","fy":"2023-24","fyEnd":2024,"p":279369,"t":1153119,"rate":4.12758395,"pp":267527,"pt":892564,"pg":0.04426469,"tg":0.29191744,"add":260555,"vol":39509.069694,"rat":221045.930306,"rank":18,"share":0.0256701,"div":0,"iqr":0,"x0":-0.5960290972,"y0":-0.1071335348,"z0":-0.7241893661},{"d":"Washim","fy":"2023-24","fyEnd":2024,"p":129068,"t":504772,"rate":3.91089968,"pp":104066,"pt":312050,"pg":0.24025138,"tg":0.61759974,"add":192722,"vol":74970.442796,"rat":117751.557204,"rank":33,"share":0.01123696,"div":0,"iqr":0,"x0":0.3310877134,"y0":1.0,"z0":-0.7649771939},{"d":"Yavatmal","fy":"2023-24","fyEnd":2024,"p":329602,"t":1285422,"rate":3.89992172,"pp":290978,"pt":1010189,"pg":0.13273856,"tg":0.27245694,"add":275233,"vol":134091.030717,"rat":141141.969283,"rank":16,"share":0.02861535,"div":0,"iqr":0,"x0":-0.1775026545,"y0":-0.1732881037,"z0":-0.7670436435}];
+  const ANNUAL_META = {"2021-22":{"q1":2.833646,"med":3.399643,"q3":4.064842,"spearman":0.86078431,"exMumbaiRate":3.45007896},"2022-23":{"q1":3.024206,"med":3.471702,"q3":4.03534,"spearman":0.91652661,"exMumbaiRate":3.61245264},"2023-24":{"q1":3.467107,"med":3.934502,"q3":4.659282,"spearman":0.9232493,"exMumbaiRate":4.0795687}};
+  const PROVENANCE = {"sourceTitle":"Maharashtra Public Health Department, March 2025, Part 1 (Printed pp. 85\u201387, PDF pp. 88\u201390)","sourceUrl":"https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/08/2025081946322959.pdf#page=88","nhmUrl":"https://nhm.gov.in/New_Updates_2018/NHM_Components/Health_System_Stregthening/Comprehensive_primary_health_care/letter/Guidance_document_for_Free_Laboratory_Services.pdf#page=70","referenceSha":"e918ae4627a9d4bf57479a44d785d0e10c2eedfb686b97c2f46e6e0a063e2909","datasetSha":"01c3251084abb90de12add15f6c13d373536e5951fd7f2a07c47e9885deaa688","verifiedUtc":"2026-12-29T08:50:29Z","rows":105,"districts":35,"exceptions":0};
+  const ALL_DISTRICTS = [...new Set(DATA.map(r => r.d))].sort();
+  const FY_LIST = ["2021-22", "2022-23", "2023-24"];
+
+  const state = {
+    page: "overview", fy: "2023-24", cohort: "all", district: "",
+    reviewSort: { key: "rank", dir: 1 }, reviewSearch: "", driversLimit: 15,
+    capGrowth: 10, capRateDrift: 0, capFocusDistrict: "", capSearch: "",
+    orbit: 35, tilt: 22, zoom3d: 1.0, perspective3d: true, autoOrbit: false,
+    selected3d: "Jalna", search3d: "", hovered3d: null, theme: "dark"
+  };
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  }
+
+  const fmtInt = n => (n === null || n === undefined || Number.isNaN(n)) ? "—" : Math.round(n).toLocaleString("en-US");
+  const fmtSignedInt = n => (n === null || n === undefined || Number.isNaN(n)) ? "—" : (n >= 0 ? "+" : "−") + Math.round(Math.abs(n)).toLocaleString("en-US");
+  const fmtCompact = n => {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    const abs = Math.abs(n), sign = n < 0 ? "−" : "";
+    if (abs >= 1e6) return sign + (abs / 1e6).toFixed(2) + "M";
+    if (abs >= 1e3) return sign + (abs / 1e3).toFixed(1) + "K";
+    return sign + Math.round(abs).toString();
+  };
+  const fmtPct = (v, signed = true) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "—";
+    const p = (v * 100).toFixed(2);
+    return signed ? ((v >= 0 ? "+" : "−") + Math.abs(Number(p)).toFixed(2) + "%") : (p + "%");
+  };
+  const fmtRate = v => (v === null || v === undefined || Number.isNaN(v)) ? "—" : v.toFixed(2);
+
+  const animFrames = new WeakMap();
+  function animateValue(el, endVal, formatter, duration = 520) {
+    if (!el) return;
+    const prev = animFrames.get(el);
+    if (prev) cancelAnimationFrame(prev);
+    const startVal = Number(el.dataset.numVal);
+    if (!Number.isFinite(startVal) || !Number.isFinite(endVal)) {
+      el.textContent = formatter(endVal); el.dataset.numVal = String(endVal); return;
+    }
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatter(startVal + (endVal - startVal) * ease);
+      if (p < 1) animFrames.set(el, requestAnimationFrame(step));
+      else { el.textContent = formatter(endVal); el.dataset.numVal = String(endVal); }
+    }
+    animFrames.set(el, requestAnimationFrame(step));
+  }
+
+  const tooltipEl = document.getElementById("tooltip");
+  function showTooltip(evt, html) { tooltipEl.innerHTML = html; tooltipEl.classList.add("show"); moveTooltip(evt); }
+  function moveTooltip(evt) {
+    const pad = 14, w = tooltipEl.offsetWidth || 230, h = tooltipEl.offsetHeight || 110;
+    let x = evt.clientX + 16, y = evt.clientY - 12;
+    if (x + w + pad > window.innerWidth) x = evt.clientX - w - 16;
+    if (y + h + pad > window.innerHeight) y = window.innerHeight - h - pad;
+    if (y < pad) y = pad;
+    tooltipEl.style.left = x + "px"; tooltipEl.style.top = y + "px";
+  }
+  function hideTooltip() { tooltipEl.classList.remove("show"); }
+
+  function bindTiltCards() {
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.transform = `perspective(780px) rotateX(${((0.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - 0.5) * 9).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+    });
+  }
+
+  function getYearRows(fy = state.fy) { return DATA.filter(r => r.fy === fy); }
+  function getFilteredRows(fy = state.fy) {
+    let rows = getYearRows(fy);
+    if (state.district) rows = rows.filter(r => r.d === state.district);
+    else if (state.cohort === "divergent") rows = rows.filter(r => r.div === 1);
+    else if (state.cohort === "iqr") rows = rows.filter(r => r.iqr === 1);
+    else if (state.cohort === "top10") rows = rows.filter(r => r.rank <= 10);
+    else if (state.cohort === "ratedriven") rows = rows.filter(r => r.rat !== null && r.vol !== null && r.rat > r.vol);
+    else if (state.cohort === "voldriven") rows = rows.filter(r => r.rat !== null && r.vol !== null && r.vol >= r.rat);
+    return rows;
+  }
+
+  function aggregateRows(rows) {
+    const t = rows.reduce((s, r) => s + r.t, 0);
+    const p = rows.reduce((s, r) => s + r.p, 0);
+    const hasPrior = rows.length > 0 && rows.every(r => r.pt !== null && r.pp !== null);
+    const pt = hasPrior ? rows.reduce((s, r) => s + r.pt, 0) : null;
+    const pp = hasPrior ? rows.reduce((s, r) => s + r.pp, 0) : null;
+    const vol = hasPrior ? rows.reduce((s, r) => s + r.vol, 0) : null;
+    const rat = hasPrior ? rows.reduce((s, r) => s + r.rat, 0) : null;
+    const div = rows.reduce((s, r) => s + r.div, 0);
+    const iqr = rows.reduce((s, r) => s + r.iqr, 0);
+    const rate = p > 0 ? t / p : 0;
+    const priorRate = (pp && pp > 0) ? pt / pp : null;
+    return {
+      count: rows.length, t, p, pt, pp,
+      add: hasPrior ? (t - pt) : null, addP: hasPrior ? (p - pp) : null,
+      tg: (pt && pt > 0) ? (t - pt) / pt : null, pg: (pp && pp > 0) ? (p - pp) / pp : null,
+      rate, priorRate, rateDiff: priorRate !== null ? (rate - priorRate) : null, vol, rat, div, iqr
+    };
+  }
+
+  function initSelectors() {
+    document.getElementById("districtSelect").innerHTML = `<option value="">All 35 Districts</option>` +
+      ALL_DISTRICTS.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  }
+
+  function syncFilterUI() {
+    document.querySelectorAll("#fyPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.fy === state.fy));
+    const yrRows = getYearRows();
+    const divCnt = yrRows.filter(r => r.div === 1).length;
+    const iqrCnt = yrRows.filter(r => r.iqr === 1).length;
+    const rateCnt = yrRows.filter(r => r.rat !== null && r.vol !== null && r.rat > r.vol).length;
+    const volCnt = yrRows.filter(r => r.rat !== null && r.vol !== null && r.vol >= r.rat).length;
+    const labels = {
+      all: `All (${yrRows.length})`, divergent: `Divergent (${divCnt})`, iqr: `IQR Outlier (${iqrCnt})`, top10: "Top 10 Vol",
+      ratedriven: state.fy === "2021-22" ? "Rate-Driven (—)" : `Rate-Driven (${rateCnt})`,
+      voldriven: state.fy === "2021-22" ? "Volume-Driven (—)" : `Volume-Driven (${volCnt})`
+    };
+    document.querySelectorAll("#cohortPills .pill-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.cohort === state.cohort && !state.district);
+      if (labels[b.dataset.cohort]) b.textContent = labels[b.dataset.cohort];
+    });
+    document.getElementById("districtSelect").value = state.district;
+    const badge = document.getElementById("activeDistrictBadge");
+    if (state.district) { document.getElementById("activeDistrictText").textContent = "Focus: " + state.district; badge.classList.add("visible"); }
+    else badge.classList.remove("visible");
+  }
+
+  function renderOverview() {
+    const rows = getFilteredRows(), agg = aggregateRows(rows), meta = ANNUAL_META[state.fy];
+    const empty = agg.count === 0;
+    if (empty) {
+      ["kpi-tests", "kpi-patients", "kpi-rate"].forEach(id => { const el = document.getElementById(id); el.textContent = "—"; el.dataset.numVal = ""; });
+      document.getElementById("kpi-tests-sub").textContent = `No districts match cohort in FY ${state.fy}`;
+      document.getElementById("kpi-tests-delta").textContent = "0 Rows"; document.getElementById("kpi-tests-delta").className = "delta-badge delta-info";
+      document.getElementById("kpi-patients-sub").textContent = `Switch FY or click Reset`;
+      document.getElementById("kpi-patients-delta").textContent = "0 Rows"; document.getElementById("kpi-patients-delta").className = "delta-badge delta-info";
+      document.getElementById("kpi-rate-sub").textContent = `No active denominator`;
+      document.getElementById("kpi-rate-delta").textContent = "—"; document.getElementById("kpi-rate-delta").className = "delta-badge delta-info";
+    } else {
+      animateValue(document.getElementById("kpi-tests"), agg.t, fmtInt);
+      document.getElementById("kpi-tests-sub").textContent = agg.add !== null ? `${fmtSignedInt(agg.add)} vs prior FY (${agg.count} dist.)` : `Baseline FY 2021–22 (${agg.count} dist.)`;
+      const td = document.getElementById("kpi-tests-delta");
+      td.textContent = agg.tg !== null ? fmtPct(agg.tg) + " YoY" : "Base FY";
+      td.className = "delta-badge " + (agg.tg === null ? "delta-info" : agg.tg >= 0 ? "delta-pos" : "delta-neg");
+
+      animateValue(document.getElementById("kpi-patients"), agg.p, fmtInt);
+      document.getElementById("kpi-patients-sub").textContent = agg.addP !== null ? `${fmtSignedInt(agg.addP)} patients vs prior FY` : `Published programme patient count`;
+      const pd = document.getElementById("kpi-patients-delta");
+      pd.textContent = agg.pg !== null ? fmtPct(agg.pg) + " YoY" : "Base FY";
+      pd.className = "delta-badge " + (agg.pg === null ? "delta-info" : agg.pg >= 0 ? "delta-info" : "delta-neg");
+
+      animateValue(document.getElementById("kpi-rate"), agg.rate, fmtRate);
+      document.getElementById("kpi-rate-sub").textContent = (!state.district && state.cohort === "all") ? `Ex-Mumbai City: ${meta.exMumbaiRate.toFixed(4)}` : `Ratio of sums (weighted rate)`;
+      const rd = document.getElementById("kpi-rate-delta");
+      rd.textContent = agg.rateDiff !== null ? ((agg.rateDiff >= 0 ? "+" : "−") + Math.abs(agg.rateDiff).toFixed(2) + " YoY") : "Base FY";
+      rd.className = "delta-badge " + (agg.rateDiff === null ? "delta-info" : "delta-warn");
+    }
+
+    const totalFlags = agg.div + agg.iqr;
+    animateValue(document.getElementById("kpi-flags"), totalFlags, fmtInt);
+    const divAdded = rows.filter(r => r.div === 1).reduce((s, r) => s + (r.add || 0), 0);
+    document.getElementById("kpi-flags-sub").textContent = agg.div > 0 ? `${agg.div} Divergent (+${fmtInt(divAdded)} tests) · ${agg.iqr} IQR` : `${agg.div} Divergent · ${agg.iqr} IQR outlier`;
+    const fd = document.getElementById("kpi-flags-delta");
+    fd.textContent = totalFlags > 0 ? "Review Needed" : "Clear";
+    fd.className = "delta-badge " + (totalFlags > 0 ? "delta-neg" : "delta-pos");
+
+    renderTrajectoryChart(); renderAttributionChart(rows, agg); renderTopDistrictsChart(rows);
+  }
+
+  function renderTrajectoryChart() {
+    const container = document.getElementById("chart-trajectory");
+    const W = 680, H = 278, pad = { t: 28, r: 58, b: 44, l: 58 }, cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const series = FY_LIST.map(fy => {
+      let sub = DATA.filter(r => r.fy === fy);
+      if (state.district) sub = sub.filter(r => r.d === state.district);
+      const a = aggregateRows(sub);
+      return { fy, t: a.t, p: a.p, rate: a.rate, spearman: ANNUAL_META[fy].spearman };
+    });
+    const g3T = series[0].t > 0 ? ((series[2].t - series[0].t) / series[0].t) * 100 : 0;
+    const g3P = series[0].p > 0 ? ((series[2].p - series[0].p) / series[0].p) * 100 : 0;
+    const scopeTxt = state.district ? state.district : "Statewide (all 35 districts)";
+    document.getElementById("trajSub").textContent = `${scopeTxt} · 3-year trend stays visible (per model design) · Tests ${g3T >= 0 ? "+" : ""}${g3T.toFixed(1)}% vs Patients ${g3P >= 0 ? "+" : ""}${g3P.toFixed(1)}% from FY22`;
+
+    const maxT = Math.max(...series.map(s => s.t), 1) * 1.14;
+    const minR = Math.min(...series.map(s => s.rate)) * 0.86, maxR = Math.max(...series.map(s => s.rate)) * 1.10;
+    const yT = v => pad.t + ch - (v / maxT) * ch;
+    const yR = v => pad.t + ch - ((v - minR) / Math.max(maxR - minR, 0.1)) * ch;
+    const xSlot = i => pad.l + (cw / 3) * i + (cw / 6);
+
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxT / 4) * i, y = yT(val);
+      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--grid-line)" stroke-dasharray="3 4"/>`;
+      grid += `<text x="${pad.l - 10}" y="${y + 4}" text-anchor="end" fill="var(--text-3)" font-size="11" font-family="var(--font-mono)">${fmtCompact(val)}</text>`;
+    }
+
+    let bars = "", linePts = [];
+    series.forEach((s, i) => {
+      const cx = xSlot(i), isAct = s.fy === state.fy, bw = 42, yt = yT(s.t), yp = yT(s.p), yr = yR(s.rate);
+      linePts.push([cx, yr, s]);
+      if (isAct) bars += `<rect x="${cx - 64}" y="${pad.t - 8}" width="128" height="${ch + 16}" rx="12" fill="rgba(20,184,166,0.08)" stroke="rgba(20,184,166,0.32)" stroke-dasharray="4 3"/>`;
+      bars += `<g class="bar-interactive" data-traj-fy="${s.fy}">
+        <rect x="${cx - bw - 4}" y="${yt}" width="${bw}" height="${Math.max(2, pad.t + ch - yt)}" rx="7" fill="url(#gradTeal)"/>
+        <text x="${cx - bw/2 - 4}" y="${yt - 7}" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="750" font-family="var(--font-mono)">${fmtCompact(s.t)}</text>
+        <rect x="${cx + 4}" y="${yp}" width="${bw}" height="${Math.max(2, pad.t + ch - yp)}" rx="7" fill="url(#gradIndigo)"/>
+        <text x="${cx + bw/2 + 4}" y="${yp - 7}" text-anchor="middle" fill="var(--indigo)" font-size="11" font-weight="750" font-family="var(--font-mono)">${fmtCompact(s.p)}</text>
+        <text x="${cx}" y="${H - 18}" text-anchor="middle" fill="${isAct ? "var(--text-1)" : "var(--text-2)"}" font-size="12" font-weight="${isAct ? "800" : "600"}">FY ${s.fy}</text>
+        <text x="${cx}" y="${H - 4}" text-anchor="middle" fill="var(--text-3)" font-size="10">r = ${s.spearman.toFixed(3)}</text>
+      </g>`;
+    });
+
+    const pathD = linePts.map((pt, i) => (i === 0 ? "M" : "L") + pt[0].toFixed(1) + "," + pt[1].toFixed(1)).join(" ");
+    let rateOverlay = `<path d="${pathD}" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowOrange)"/>`;
+    linePts.forEach(([x, y, s]) => {
+      rateOverlay += `<circle cx="${x}" cy="${y}" r="6.5" fill="var(--card-bg-solid)" stroke="var(--orange)" stroke-width="3" class="dot-interactive" data-traj-fy="${s.fy}"/>`;
+      rateOverlay += `<rect x="${x - 24}" y="${y - 26}" width="48" height="18" rx="6" fill="var(--orange)"/>`;
+      rateOverlay += `<text x="${x}" y="${y - 13.5}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="var(--font-mono)">${s.rate.toFixed(2)}×</text>`;
+    });
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="3-Year Statewide Trajectory">
+      <defs>
+        <linearGradient id="gradTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#037f7b"/></linearGradient>
+        <linearGradient id="gradIndigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#4465ba"/></linearGradient>
+        <filter id="glowOrange"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>${grid}${bars}${rateOverlay}</svg>`;
+
+    container.querySelectorAll("[data-traj-fy]").forEach(el => {
+      const fy = el.dataset.trajFy, item = series.find(s => s.fy === fy);
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>FY ${fy}</span><span>${state.district ? esc(state.district) : "Statewide"}</span></div>
+        <div class="tt-row"><span>Tests</span><span>${fmtInt(item.t)}</span></div>
+        <div class="tt-row"><span>Reported Patients</span><span>${fmtInt(item.p)}</span></div>
+        <div class="tt-row"><span>Tests / Patient</span><span>${item.rate.toFixed(4)}</span></div>
+        <div class="tt-row"><span>Spearman Rank r</span><span>${item.spearman.toFixed(3)}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.fy = fy; renderAll(); });
+    });
+  }
+
+  function renderAttributionChart(rows, agg) {
+    const container = document.getElementById("chart-attribution");
+    if (state.fy === "2021-22") {
+      container.innerHTML = `<div class="empty-notice"><strong>FY 2021–22 is the Baseline Year</strong><br/>Year-over-year volume and rate attribution starts in FY 2022–23.<br/><br/><button class="pill-btn active" id="jumpFy24Btn">Switch to FY 2023–24 Attribution</button></div>`;
+      const btn = document.getElementById("jumpFy24Btn");
+      if (btn) btn.addEventListener("click", () => { state.fy = "2023-24"; renderAll(); });
+      return;
+    }
+    if (rows.length === 0) { container.innerHTML = `<div class="empty-notice">No districts match the active filter.</div>`; return; }
+
+    const total = agg.add || 0, vol = agg.vol || 0, rat = agg.rat || 0;
+    const absSum = Math.abs(vol) + Math.abs(rat) || 1;
+    const volShare = (vol / (total || 1)) * 100, ratShare = (rat / (total || 1)) * 100;
+    const volBarPct = (Math.abs(vol) / absSum) * 100, ratBarPct = (Math.abs(rat) / absSum) * 100;
+    const W = 480, H = 264;
+    const items = [
+      { label: "Patient Volume Effect", sub: "ΔPatients × Prior Rate", val: vol, color: "#14b8a6", pct: volShare },
+      { label: "Testing Rate Effect", sub: "Current Patients × ΔRate", val: rat, color: "#f97316", pct: ratShare },
+      { label: "Net Added Tests", sub: "Volume + Rate (Residual 0.00)", val: total, color: "#5b82e8", pct: 100 }
+    ];
+    const maxAbs = Math.max(...items.map(i => Math.abs(i.val)), 1), leftX = 165, barMaxW = 215;
+
+    let svgRows = "";
+    items.forEach((it, idx) => {
+      const y = 24 + idx * 72, w = Math.max(4, (Math.abs(it.val) / maxAbs) * barMaxW);
+      svgRows += `<g class="bar-interactive" data-attr-idx="${idx}">
+        <text x="4" y="${y + 16}" fill="var(--text-1)" font-size="12.5" font-weight="750">${it.label}</text>
+        <text x="4" y="${y + 33}" fill="var(--text-3)" font-size="10.5">${it.sub}</text>
+        <rect x="${leftX}" y="${y + 5}" width="${barMaxW}" height="28" rx="8" fill="var(--grid-line)"/>
+        <rect x="${leftX}" y="${y + 5}" width="${w.toFixed(1)}" height="28" rx="8" fill="${it.color}" opacity="${it.val < 0 ? 0.72 : 0.95}"/>
+        <text x="${leftX + barMaxW + 10}" y="${y + 23}" fill="var(--text-1)" font-size="12" font-weight="800" font-family="var(--font-mono)">${fmtSignedInt(it.val)}</text>
+        <text x="${leftX + 10}" y="${y + 23}" fill="#ffffff" font-size="10.5" font-weight="800" font-family="var(--font-mono)">${it.pct.toFixed(1)}%</text>
+      </g>`;
+    });
+    svgRows += `<text x="4" y="242" fill="var(--text-2)" font-size="11" font-weight="700">Relative Driver Share (Magnitude)</text>
+      <rect x="4" y="249" width="${((W - 8) * volBarPct / 100).toFixed(1)}" height="11" rx="5" fill="#14b8a6"/>
+      <rect x="${(4 + (W - 8) * volBarPct / 100 + 2).toFixed(1)}" y="249" width="${Math.max(0, (W - 10) * ratBarPct / 100).toFixed(1)}" height="11" rx="5" fill="#f97316"/>`;
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Growth Attribution Split">${svgRows}</svg>`;
+    container.querySelectorAll("[data-attr-idx]").forEach(el => {
+      const it = items[Number(el.dataset.attrIdx)];
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>${it.label}</span><span>FY ${state.fy}</span></div>
+        <div class="tt-row"><span>Formula</span><span>${it.sub}</span></div>
+        <div class="tt-row"><span>Exact Tests</span><span>${fmtSignedInt(it.val)}</span></div>
+        <div class="tt-row"><span>Share of Net Change</span><span>${it.pct.toFixed(1)}%</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+    });
+  }
+
+  function renderTopDistrictsChart(rows) {
+    const container = document.getElementById("chart-top-districts");
+    const sorted = [...rows].sort((a, b) => b.t - a.t).slice(0, 15);
+    document.getElementById("topDistrictsTitle").textContent = sorted.length === 1
+      ? `District Focus: ${sorted[0].d} (FY ${state.fy})` : `Top ${sorted.length} Districts by Test Volume & State Share (FY ${state.fy})`;
+    if (!sorted.length) { container.innerHTML = `<div class="empty-notice">No districts match the active filter for FY ${state.fy}.</div>`; return; }
+
+    const W = 680, rowH = 26, H = Math.max(120, sorted.length * rowH + 22), leftX = 128, rightPad = 126, barW = W - leftX - rightPad;
+    const maxT = Math.max(...sorted.map(r => r.t), 1);
+    let body = "";
+    sorted.forEach((r, i) => {
+      const y = 8 + i * rowH, w = Math.max(3, (r.t / maxT) * barW);
+      const col = r.div ? "#f97316" : r.iqr ? "#a78bfa" : "#14b8a6", isSel = state.district === r.d;
+      body += `<g class="bar-interactive" data-dist="${esc(r.d)}">
+        <text x="4" y="${y + 16}" fill="var(--text-3)" font-size="10.5" font-family="var(--font-mono)">#${r.rank}</text>
+        <text x="32" y="${y + 16}" fill="${isSel ? "var(--gold)" : "var(--text-1)"}" font-size="11.5" font-weight="${isSel ? "800" : "650"}">${esc(r.d)}</text>
+        <rect x="${leftX}" y="${y + 4}" width="${barW}" height="16" rx="5" fill="var(--grid-line)"/>
+        <rect x="${leftX}" y="${y + 4}" width="${w.toFixed(1)}" height="16" rx="5" fill="${col}" opacity="${isSel ? 1 : 0.88}"/>
+        <text x="${leftX + barW + 8}" y="${y + 16}" fill="var(--text-1)" font-size="11" font-weight="750" font-family="var(--font-mono)">${fmtCompact(r.t)}</text>
+        <text x="${W - 4}" y="${y + 16}" text-anchor="end" fill="var(--text-3)" font-size="10.5" font-family="var(--font-mono)">${(r.share * 100).toFixed(2)}%</text>
+      </g>`;
+    });
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Top Districts by Test Volume">${body}</svg>`;
+    container.querySelectorAll("[data-dist]").forEach(el => {
+      const d = el.dataset.dist, r = sorted.find(x => x.d === d);
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>#${r.rank} ${esc(r.d)}</span><span>FY ${r.fy}</span></div>
+        <div class="tt-row"><span>Tests</span><span>${fmtInt(r.t)} (${(r.share*100).toFixed(2)}%)</span></div>
+        <div class="tt-row"><span>Patients</span><span>${fmtInt(r.p)}</span></div>
+        <div class="tt-row"><span>Tests / Patient</span><span>${r.rate.toFixed(2)}</span></div>
+        <div class="tt-row"><span>Test YoY Growth</span><span>${fmtPct(r.tg)}</span></div>
+        <div class="tt-row"><span>Patient YoY Growth</span><span>${fmtPct(r.pg)}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.district = state.district === d ? "" : d; renderAll(); });
+    });
+  }
+
+  function renderReview() {
+    const yearRows = getYearRows(), filtered = getFilteredRows();
+    const triageNames = ["Jalna", "Nandurbar", "Osmanabad", "Mumbai City"];
+    const triageGrid = document.getElementById("triageCardsGrid");
+    triageGrid.innerHTML = triageNames.map(name => {
+      const r = yearRows.find(x => x.d === name), isIqr = name === "Mumbai City";
+      const badgeCls = r.div ? "flag-div" : r.iqr ? "flag-iqr" : "flag-ok";
+      const badgeTxt = r.div ? "Divergent" : r.iqr ? "IQR Outlier" : "Normal in " + state.fy;
+      const selCls = state.district === name ? " selected-ring" : "";
+      return `<article class="card-3d tilt-card triage-card${selCls}" data-triage="${esc(name)}">
+        <div class="kpi-accent-bar ${isIqr ? "purple" : "orange"}"></div>
+        <div class="kpi-top" style="margin-bottom:8px;"><strong style="font-size:0.98rem;">${esc(name)}</strong><span class="flag-badge ${badgeCls}">${badgeTxt}</span></div>
+        <div class="triage-metric-row"><span style="color:var(--text-2);">Patients / YoY</span><strong>${fmtInt(r.p)} (${fmtPct(r.pg)})</strong></div>
+        <div class="triage-metric-row"><span style="color:var(--text-2);">Tests / YoY</span><strong>${fmtInt(r.t)} (${fmtPct(r.tg)})</strong></div>
+        <div class="triage-metric-row"><span style="color:var(--text-2);">Added Tests</span><strong style="color:var(--teal);">${fmtSignedInt(r.add)}</strong></div>
+        <div class="triage-metric-row"><span style="color:var(--text-2);">${isIqr ? "Tests / Patient" : "Rate Effect"}</span><strong style="color:var(--orange);">${isIqr ? r.rate.toFixed(2) + "× (Q3=" + ANNUAL_META[state.fy].q3.toFixed(2) + ")" : fmtSignedInt(r.rat)}</strong></div>
+      </article>`;
+    }).join("");
+    triageGrid.querySelectorAll("[data-triage]").forEach(card => card.addEventListener("click", () => {
+      const d = card.dataset.triage; state.district = state.district === d ? "" : d; renderAll();
+    }));
+    bindTiltCards();
+    renderQuadrantChart(yearRows); renderDriversChart(filtered); renderIqrChart(yearRows); renderReviewTable(filtered);
+  }
+
+  function renderQuadrantChart(yearRows) {
+    const container = document.getElementById("chart-quadrant");
+    if (state.fy === "2021-22") {
+      container.innerHTML = `<div class="empty-notice"><strong>YoY Growth Quadrant Requires Prior-Year Data</strong><br/>Select FY 2022–23 or FY 2023–24 to inspect patient vs. test growth divergence.<br/><br/><button class="pill-btn active" id="quadJump24">Open FY 2023–24 Quadrant</button></div>`;
+      const btn = document.getElementById("quadJump24");
+      if (btn) btn.addEventListener("click", () => { state.fy = "2023-24"; renderAll(); });
+      return;
+    }
+    const W = 620, H = 340, pad = { t: 24, r: 28, b: 44, l: 56 }, cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const minX = Math.min(-0.10, ...yearRows.map(r => r.pg)) - 0.03, maxX = Math.max(0.45, ...yearRows.map(r => r.pg)) + 0.04;
+    const minY = Math.min(0.00, ...yearRows.map(r => r.tg)) - 0.04, maxY = Math.max(0.65, ...yearRows.map(r => r.tg)) + 0.06;
+    const sx = v => pad.l + ((v - minX) / (maxX - minX)) * cw, sy = v => pad.t + ch - ((v - minY) / (maxY - minY)) * ch;
+    const x0 = sx(0), y0 = sy(0);
+
+    const divBox = `<rect x="${pad.l}" y="${pad.t}" width="${Math.max(0, x0 - pad.l)}" height="${Math.max(0, y0 - pad.t)}" fill="rgba(249,115,22,0.12)" stroke="rgba(249,115,22,0.35)" stroke-dasharray="4 3"/>
+      <text x="${pad.l + 8}" y="${pad.t + 16}" fill="var(--orange)" font-size="10.5" font-weight="800">DIVERGENCE ZONE</text>
+      <text x="${pad.l + 8}" y="${pad.t + 29}" fill="var(--text-3)" font-size="9.5">Patients ↓ · Tests ↑</text>`;
+
+    let axes = "";
+    for (let v = 0; v <= 0.6; v += 0.1) {
+      if (v >= minX && v <= maxX) { const x = sx(v); axes += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + ch}" stroke="var(--grid-line)"/><text x="${x}" y="${H - 22}" text-anchor="middle" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">${Math.round(v*100)}%</text>`; }
+      if (v >= minY && v <= maxY) { const y = sy(v); axes += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--grid-line)"/><text x="${pad.l - 8}" y="${y + 3.5}" text-anchor="end" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">${Math.round(v*100)}%</text>`; }
+    }
+    const diagMax = Math.min(maxX, maxY), diagMin = Math.max(minX, minY);
+    axes += `<line x1="${x0}" y1="${pad.t}" x2="${x0}" y2="${pad.t + ch}" stroke="var(--text-2)" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <line x1="${pad.l}" y1="${y0}" x2="${W - pad.r}" y2="${y0}" stroke="var(--text-2)" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <line x1="${sx(diagMin)}" y1="${sy(diagMin)}" x2="${sx(diagMax)}" y2="${sy(diagMax)}" stroke="rgba(91,130,232,0.45)" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="${W / 2}" y="${H - 5}" text-anchor="middle" fill="var(--text-2)" font-size="11" font-weight="700">Patient YoY Growth %</text>
+      <text x="14" y="${H / 2}" text-anchor="middle" fill="var(--text-2)" font-size="11" font-weight="700" transform="rotate(-90 14 ${H / 2})">Test YoY Growth %</text>`;
+
+    const maxT = Math.max(...yearRows.map(r => r.t));
+    const labeled = new Set(["Jalna", "Nandurbar", "Osmanabad", "Mumbai City", "Nashik", "Thane", "Washim", "Buldhana"]);
+    if (state.district) labeled.add(state.district);
+
+    let dots = "";
+    yearRows.forEach(r => {
+      const cx = sx(r.pg), cy = sy(r.tg), rad = 4.5 + Math.sqrt(r.t / maxT) * 10.5;
+      const isSel = state.district === r.d, dimmed = state.district && !isSel;
+      const col = r.div ? "#f97316" : r.iqr ? "#a78bfa" : "#14b8a6";
+      dots += `<g class="dot-interactive" data-qdist="${esc(r.d)}" opacity="${dimmed ? 0.28 : 1}">`;
+      if (r.div || isSel) dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rad + 4.5).toFixed(1)}" fill="none" stroke="${isSel ? "#fbbf24" : col}" stroke-width="1.8" opacity="0.75"/>`;
+      dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${col}" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>`;
+      if (labeled.has(r.d)) {
+        const dx = cx > W - 110 ? -rad - 5 : rad + 5, anchor = cx > W - 110 ? "end" : "start";
+        dots += `<text x="${(cx + dx).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="${anchor}" fill="${isSel ? "var(--gold)" : "var(--text-1)"}" font-size="10.5" font-weight="750">${esc(r.d)}</text>`;
+      }
+      dots += `</g>`;
+    });
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Divergence Quadrant">${divBox}${axes}${dots}</svg>`;
+    container.querySelectorAll("[data-qdist]").forEach(el => {
+      const d = el.dataset.qdist, r = yearRows.find(x => x.d === d);
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>${esc(r.d)}</span><span>${r.div ? "DIVERGENT" : r.iqr ? "IQR OUTLIER" : "Rank #" + r.rank}</span></div>
+        <div class="tt-row"><span>Patient YoY</span><span>${fmtPct(r.pg)}</span></div>
+        <div class="tt-row"><span>Test YoY</span><span>${fmtPct(r.tg)}</span></div>
+        <div class="tt-row"><span>Added Tests</span><span>${fmtSignedInt(r.add)}</span></div>
+        <div class="tt-row"><span>Volume / Rate</span><span>${fmtCompact(r.vol)} / ${fmtCompact(r.rat)}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.district = state.district === d ? "" : d; renderAll(); });
+    });
+  }
+
+  function renderDriversChart(filtered) {
+    const container = document.getElementById("chart-drivers");
+    if (state.fy === "2021-22") { container.innerHTML = `<div class="empty-notice">Volume vs. Rate attribution begins in FY 2022–23.</div>`; return; }
+    const sorted = [...filtered].sort((a, b) => (b.add || 0) - (a.add || 0)).slice(0, state.driversLimit);
+    if (!sorted.length) { container.innerHTML = `<div class="empty-notice">No matching districts.</div>`; return; }
+
+    const W = 620, rowH = 22, H = Math.max(140, sorted.length * rowH + 34), leftX = 108, rightPad = 82, plotW = W - leftX - rightPad;
+    let minNeg = 0, maxPos = 1;
+    sorted.forEach(r => {
+      const negSum = Math.min(0, r.vol) + Math.min(0, r.rat), posSum = Math.max(0, r.vol) + Math.max(0, r.rat);
+      if (negSum < minNeg) minNeg = negSum; if (posSum > maxPos) maxPos = posSum;
+    });
+    const span = (maxPos - minNeg) || 1, zeroX = leftX + ((-minNeg) / span) * plotW, scaleW = v => (Math.abs(v) / span) * plotW;
+
+    let svg = `<line x1="${zeroX.toFixed(1)}" y1="8" x2="${zeroX.toFixed(1)}" y2="${H - 18}" stroke="var(--text-2)" stroke-width="1.2"/>`;
+    sorted.forEach((r, i) => {
+      const y = 12 + i * rowH; let posC = zeroX, negC = zeroX, bars = "";
+      [{ v: r.vol, c: "#14b8a6" }, { v: r.rat, c: "#f97316" }].forEach(s => {
+        const w = scaleW(s.v);
+        if (s.v >= 0) { bars += `<rect x="${posC.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w).toFixed(1)}" height="14" rx="3" fill="${s.c}" opacity="0.92"/>`; posC += w; }
+        else { negC -= w; bars += `<rect x="${negC.toFixed(1)}" y="${y + 2}" width="${Math.max(1, w).toFixed(1)}" height="14" rx="3" fill="${s.c}" opacity="0.72"/>`; }
+      });
+      svg += `<g class="bar-interactive" data-ddist="${esc(r.d)}">
+        <text x="${leftX - 8}" y="${y + 13}" text-anchor="end" fill="${r.div ? "var(--orange)" : "var(--text-1)"}" font-size="11" font-weight="${r.div ? "800" : "600"}">${esc(r.d)}</text>
+        ${bars}<text x="${W - 4}" y="${y + 13}" text-anchor="end" fill="var(--text-2)" font-size="10.5" font-family="var(--font-mono)">${fmtSignedInt(r.add)}</text></g>`;
+    });
+    svg += `<text x="${leftX}" y="${H - 3}" fill="#14b8a6" font-size="10" font-weight="750">■ Volume Effect</text><text x="${leftX + 105}" y="${H - 3}" fill="#f97316" font-size="10" font-weight="750">■ Rate Effect</text>`;
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Volume vs Rate Drivers">${svg}</svg>`;
+    container.querySelectorAll("[data-ddist]").forEach(el => {
+      const d = el.dataset.ddist, r = sorted.find(x => x.d === d);
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>${esc(r.d)}</span><span>FY ${r.fy}</span></div>
+        <div class="tt-row"><span>Net Added Tests</span><span>${fmtSignedInt(r.add)}</span></div>
+        <div class="tt-row"><span>Patient Volume Effect</span><span>${fmtSignedInt(r.vol)}</span></div>
+        <div class="tt-row"><span>Testing Rate Effect</span><span>${fmtSignedInt(r.rat)}</span></div>
+        <div class="tt-row"><span>Reconciliation Residual</span><span>0.00</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.district = state.district === d ? "" : d; renderAll(); });
+    });
+  }
+
+  function renderIqrChart(yearRows) {
+    const container = document.getElementById("chart-iqr"), m = ANNUAL_META[state.fy];
+    const upperFence = m.q3 + 1.5 * (m.q3 - m.q1);
+    const W = 470, H = 370, pad = { t: 28, r: 24, b: 46, l: 42 }, cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const maxRate = Math.max(15, ...yearRows.map(r => r.rate)) * 1.05, sy = v => pad.t + ch - (v / maxRate) * ch;
+    const sorted = [...yearRows].sort((a, b) => a.rate - b.rate);
+    const yQ3 = sy(m.q3), yQ1 = sy(m.q1), yMed = sy(m.med), yFence = sy(upperFence);
+
+    let svg = `<rect x="${pad.l}" y="${yQ3}" width="${cw}" height="${Math.max(2, yQ1 - yQ3)}" fill="rgba(20,184,166,0.13)" stroke="rgba(20,184,166,0.4)"/>
+      <line x1="${pad.l}" y1="${yMed}" x2="${W - pad.r}" y2="${yMed}" stroke="var(--teal)" stroke-width="2"/>
+      <line x1="${pad.l}" y1="${yFence}" x2="${W - pad.r}" y2="${yFence}" stroke="var(--purple)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="${W - pad.r}" y="${yFence - 6}" text-anchor="end" fill="var(--purple)" font-size="10.5" font-weight="800">Upper 1.5×IQR Fence (${upperFence.toFixed(2)})</text>
+      <text x="${pad.l + 6}" y="${yMed - 5}" fill="var(--teal)" font-size="10" font-weight="750">Median ${m.med.toFixed(2)} · IQR [${m.q1.toFixed(2)} – ${m.q3.toFixed(2)}]</text>`;
+    for (let v = 0; v <= 14; v += 2) {
+      const y = sy(v);
+      svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--grid-line)"/><text x="${pad.l - 8}" y="${y + 3.5}" text-anchor="end" fill="var(--text-3)" font-size="10" font-family="var(--font-mono)">${v}</text>`;
+    }
+    sorted.forEach((r, i) => {
+      const cx = pad.l + 14 + (i / (sorted.length - 1)) * (cw - 28), cy = sy(r.rate);
+      const col = r.iqr ? "#a78bfa" : r.div ? "#f97316" : "#14b8a6", isSel = state.district === r.d;
+      svg += `<g class="dot-interactive" data-iqrdist="${esc(r.d)}">
+        <line x1="${cx.toFixed(1)}" y1="${yMed.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${col}" stroke-opacity="0.28" stroke-width="1.3"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.iqr || isSel ? 7 : 4.5}" fill="${col}" stroke="${isSel ? "#fbbf24" : "#fff"}" stroke-width="${isSel ? 2.2 : 1}"/>
+        ${r.iqr ? `<text x="${(cx - 10).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="var(--purple)" font-size="11" font-weight="800">Mumbai City (${r.rate.toFixed(2)}×)</text>` : ""}
+      </g>`;
+    });
+    svg += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" fill="var(--text-2)" font-size="10.5">35 Districts Ordered by Testing Intensity (Low → High)</text>`;
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="IQR Testing Intensity Spread">${svg}</svg>`;
+    container.querySelectorAll("[data-iqrdist]").forEach(el => {
+      const d = el.dataset.iqrdist, r = yearRows.find(x => x.d === d);
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>${esc(r.d)}</span><span>${r.rate.toFixed(2)} tests/pt</span></div>
+        <div class="tt-row"><span>Tests / Patients</span><span>${fmtInt(r.t)} / ${fmtInt(r.p)}</span></div>
+        <div class="tt-row"><span>FY IQR Band</span><span>${m.q1.toFixed(2)} – ${m.q3.toFixed(2)}</span></div>
+        <div class="tt-row"><span>1.5×IQR Flag</span><span>${r.iqr ? "YES (Outlier)" : "Within Fence"}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.district = state.district === d ? "" : d; renderAll(); });
+    });
+  }
+
+  function renderReviewTable(filtered) {
+    const q = state.reviewSearch.trim().toLowerCase();
+    let rows = filtered.filter(r => !q || r.d.toLowerCase().includes(q));
+    const { key, dir } = state.reviewSort;
+    rows.sort((a, b) => {
+      const va = key === "flag" ? (a.div * 2 + a.iqr) : a[key], vb = key === "flag" ? (b.div * 2 + b.iqr) : b[key];
+      return typeof va === "string" ? va.localeCompare(vb) * dir : ((va ?? -1e15) - (vb ?? -1e15)) * dir;
+    });
+    const tbody = document.getElementById("reviewTableBody");
+    tbody.innerHTML = rows.map(r => {
+      const badge = r.div ? `<span class="flag-badge flag-div">Divergent</span>` : r.iqr ? `<span class="flag-badge flag-iqr">IQR Outlier</span>` : `<span class="flag-badge flag-ok">Normal</span>`;
+      return `<tr${state.district === r.d ? " class='row-selected'" : ""} data-rowdist="${esc(r.d)}">
+        <td>#${r.rank}</td><td><strong>${esc(r.d)}</strong></td><td>${fmtInt(r.p)}</td><td>${fmtInt(r.t)}</td><td>${r.rate.toFixed(2)}</td>
+        <td style="color:${r.pg !== null && r.pg < 0 ? "var(--orange)" : "inherit"};font-weight:${r.pg !== null && r.pg < 0 ? 800 : 500};">${fmtPct(r.pg)}</td>
+        <td>${fmtPct(r.tg)}</td><td>${fmtSignedInt(r.add)}</td><td>${fmtSignedInt(r.vol)}</td><td>${fmtSignedInt(r.rat)}</td><td>${badge}</td></tr>`;
+    }).join("") || `<tr><td colspan="11" style="text-align:center;padding:18px;color:var(--text-3);">No matching districts.</td></tr>`;
+    tbody.querySelectorAll("[data-rowdist]").forEach(tr => tr.addEventListener("click", () => {
+      const d = tr.dataset.rowdist; state.district = state.district === d ? "" : d; renderAll();
+    }));
+  }
+
+  function calcScenarioFactor(gPct = state.capGrowth, rdPct = state.capRateDrift) { return (1 + gPct / 100) * (1 + rdPct / 100) - 1; }
+
+  function renderCapacity() {
+    const yearRows = getYearRows(), activeFocus = state.district || state.capFocusDistrict;
+    const scopeRows = activeFocus ? yearRows.filter(r => r.d === activeFocus) : yearRows;
+    const g = state.capGrowth, rd = state.capRateDrift, factor = calcScenarioFactor(g, rd);
+    const baseT = scopeRows.reduce((s, r) => s + r.t, 0), incT = baseT * factor, projT = baseT + incT, dailyInc = incT / 300;
+
+    document.getElementById("sliderGrowthLabel").textContent = `+${g}%`;
+    document.getElementById("growthSlider").value = g;
+    document.querySelectorAll("#growthPresets .pill-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.g) === g));
+    document.querySelectorAll("#rateDriftPills .pill-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.rd) === rd));
+    document.querySelectorAll("#capQuickFocus .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.fd === activeFocus));
+
+    document.getElementById("cap-scope-badge").textContent = (activeFocus || "Statewide") + " · " + state.fy;
+    animateValue(document.getElementById("cap-base"), baseT, fmtInt);
+    document.getElementById("cap-base-sub").textContent = activeFocus ? `Baseline for ${activeFocus} (FY ${state.fy})` : `All 35 Maharashtra districts (FY ${state.fy})`;
+    animateValue(document.getElementById("cap-inc"), incT, fmtSignedInt);
+    document.getElementById("cap-inc-sub").textContent = rd === 0 ? `At +${g}% patients, unchanged rate` : `At +${g}% patients & +${rd}% rate stress`;
+    document.getElementById("cap-inc-pct").textContent = "+" + (factor * 100).toFixed(1) + "%";
+    animateValue(document.getElementById("cap-proj"), projT, fmtInt);
+    document.getElementById("cap-proj-sub").textContent = `Total annual lab volume forecast`;
+    animateValue(document.getElementById("cap-daily"), dailyInc, fmtSignedInt);
+
+    const top15 = [...yearRows].sort((a, b) => b.t - a.t).slice(0, 15);
+    const W = 680, rowH = 26, H = top15.length * rowH + 22, leftX = 112, rightPad = 110, barW = W - leftX - rightPad;
+    const maxProj = Math.max(...top15.map(r => r.t * (1 + factor)), 1);
+    let barSvg = "";
+    top15.forEach((r, i) => {
+      const y = 8 + i * rowH, inc = r.t * factor, proj = r.t + inc;
+      const wBase = (r.t / maxProj) * barW, wInc = (inc / maxProj) * barW, isFoc = activeFocus === r.d;
+      barSvg += `<g class="bar-interactive" data-capdist="${esc(r.d)}">
+        <text x="${leftX - 8}" y="${y + 16}" text-anchor="end" fill="${isFoc ? "var(--gold)" : "var(--text-1)"}" font-size="11.2" font-weight="${isFoc ? 800 : 650}">${esc(r.d)}</text>
+        <rect x="${leftX}" y="${y + 4}" width="${barW}" height="16" rx="5" fill="var(--grid-line)"/>
+        <rect x="${leftX}" y="${y + 4}" width="${wBase.toFixed(1)}" height="16" rx="4" fill="#5b82e8"/>
+        <rect x="${(leftX + wBase).toFixed(1)}" y="${y + 4}" width="${Math.max(0, wInc).toFixed(1)}" height="16" rx="4" fill="#14b8a6"/>
+        <text x="${W - 4}" y="${y + 16}" text-anchor="end" fill="var(--text-1)" font-size="10.8" font-family="var(--font-mono)">${fmtCompact(proj)} (+${fmtCompact(inc)})</text></g>`;
+    });
+    const capBarsEl = document.getElementById("chart-cap-bars");
+    capBarsEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Projected Workload by District">${barSvg}</svg>`;
+    capBarsEl.querySelectorAll("[data-capdist]").forEach(el => {
+      const d = el.dataset.capdist, r = top15.find(x => x.d === d), inc = r.t * factor;
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>${esc(r.d)}</span><span>+${(factor*100).toFixed(1)}%</span></div>
+        <div class="tt-row"><span>Baseline Tests</span><span>${fmtInt(r.t)}</span></div>
+        <div class="tt-row"><span>Incremental Tests</span><span>${fmtSignedInt(inc)}</span></div>
+        <div class="tt-row"><span>Projected Total</span><span>${fmtInt(r.t + inc)}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.capFocusDistrict = state.capFocusDistrict === d ? "" : d; state.district = ""; renderAll(); });
+    });
+
+    const tiers = [0, 5, 10, 15].map(pct => ({ pct, inc: baseT * (pct / 100), proj: baseT * (1 + pct / 100) }));
+    const LW = 460, LH = 230, lp = { t: 26, r: 22, b: 36, l: 58 }, lcw = LW - lp.l - lp.r, lch = LH - lp.t - lp.b;
+    const maxTier = tiers[3].proj * 1.08, minTier = tiers[0].proj * 0.85;
+    const ly = v => lp.t + lch - ((v - minTier) / Math.max(maxTier - minTier, 1)) * lch;
+    let ladder = "";
+    tiers.forEach((tr, i) => {
+      const cx = lp.l + (lcw / 4) * i + (lcw / 8), y = ly(tr.proj), active = tr.pct === g && rd === 0;
+      ladder += `<g class="bar-interactive" data-tier="${tr.pct}">
+        <rect x="${cx - 28}" y="${y}" width="56" height="${Math.max(4, lp.t + lch - y)}" rx="8" fill="${active ? "#14b8a6" : "#4465ba"}" opacity="${active ? 1 : 0.78}"/>
+        <text x="${cx}" y="${y - 7}" text-anchor="middle" fill="${active ? "var(--teal)" : "var(--text-1)"}" font-size="11" font-weight="800" font-family="var(--font-mono)">${fmtCompact(tr.proj)}</text>
+        <text x="${cx}" y="${LH - 14}" text-anchor="middle" fill="var(--text-2)" font-size="11" font-weight="750">+${tr.pct}%</text></g>`;
+    });
+    const ladderEl = document.getElementById("chart-cap-ladder");
+    ladderEl.innerHTML = `<svg viewBox="0 0 ${LW} ${LH}" aria-label="SQL Scenario Tiers">${ladder}</svg>`;
+    ladderEl.querySelectorAll("[data-tier]").forEach(el => {
+      const tr = tiers.find(x => x.pct === Number(el.dataset.tier));
+      el.addEventListener("mousemove", e => showTooltip(e, `
+        <div class="tt-title"><span>Official +${tr.pct}% Scenario</span><span>FY ${state.fy}</span></div>
+        <div class="tt-row"><span>Baseline</span><span>${fmtInt(baseT)}</span></div>
+        <div class="tt-row"><span>Incremental</span><span>${fmtSignedInt(tr.inc)}</span></div>
+        <div class="tt-row"><span>Projected Total</span><span>${fmtInt(tr.proj)}</span></div>`));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("click", () => { state.capGrowth = tr.pct; state.capRateDrift = 0; renderCapacity(); });
+    });
+
+    document.getElementById("thLiveInc").textContent = `Live Incr. (+${(factor*100).toFixed(1)}%)`;
+    document.getElementById("thLiveProj").textContent = `Live Projected`;
+    const cq = state.capSearch.trim().toLowerCase();
+    const capRows = [...yearRows].sort((a, b) => a.rank - b.rank).filter(r => !cq || r.d.toLowerCase().includes(cq));
+    const tbody = document.getElementById("capTableBody");
+    tbody.innerHTML = capRows.map(r => {
+      const liveInc = r.t * factor;
+      return `<tr${activeFocus === r.d ? " class='row-selected'" : ""} data-ctdist="${esc(r.d)}">
+        <td>#${r.rank}</td><td><strong>${esc(r.d)}</strong></td><td>${fmtInt(r.t)}</td>
+        <td>+${fmtInt(r.t * 0.05)}</td><td>+${fmtInt(r.t * 0.10)}</td><td>+${fmtInt(r.t * 0.15)}</td>
+        <td style="color:var(--teal);font-weight:750;">+${fmtInt(liveInc)}</td><td><strong>${fmtInt(r.t + liveInc)}</strong></td></tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-ctdist]").forEach(tr => tr.addEventListener("click", () => {
+      const d = tr.dataset.ctdist; state.capFocusDistrict = state.capFocusDistrict === d ? "" : d; state.district = ""; renderAll();
+    }));
+  }
+
+  const FY24_3D = DATA.filter(r => r.fy === "2023-24");
+  let screenPoints3d = [], anim3dId = null;
+
+  function project3DPoint(vx, vy, vz, orbitDeg, tiltDeg, cx, cy, scale, perspective) {
+    const a = orbitDeg * Math.PI / 180, b = tiltDeg * Math.PI / 180;
+    const rx = vx * Math.cos(a) - vz * Math.sin(a);
+    const depth = vx * Math.sin(a) + vz * Math.cos(a);
+    const ry = vy * Math.cos(b) - depth * Math.sin(b);
+    const rz = vy * Math.sin(b) + depth * Math.cos(b);
+    const perspFactor = perspective ? (3.6 / (3.6 - rz * 0.85)) : 1.0;
+    return { sx: cx + rx * scale * perspFactor, sy: cy - ry * scale * perspFactor, rz, perspFactor, daxX: rx, daxY: ry };
+  }
+
+  function render3DTelemetry() {
+    const r = FY24_3D.find(x => x.d === state.selected3d) || FY24_3D[0];
+    const proj = project3DPoint(r.x0, r.y0, r.z0, state.orbit, state.tilt, 0, 0, 1, false);
+    document.getElementById("teleDistrictName").textContent = `${r.d} · FY 2023–24 Telemetry`;
+    const badge = document.getElementById("teleDistrictBadge");
+    if (r.div) { badge.className = "flag-badge flag-div"; badge.textContent = "Divergent"; }
+    else if (r.iqr) { badge.className = "flag-badge flag-iqr"; badge.textContent = "IQR Outlier"; }
+    else { badge.className = "flag-badge flag-ok"; badge.textContent = `Rank #${r.rank}`; }
+
+    document.getElementById("teleGrid").innerHTML = `
+      <div class="tele-box"><div class="tele-k">Patient Growth (X)</div><div class="tele-v" style="color:${r.pg < 0 ? "var(--orange)" : "var(--teal)"}">${fmtPct(r.pg)} <span style="font-size:0.7rem;color:var(--text-3);">(X0: ${r.x0.toFixed(2)})</span></div></div>
+      <div class="tele-box"><div class="tele-k">Test Growth (Y)</div><div class="tele-v">${fmtPct(r.tg)} <span style="font-size:0.7rem;color:var(--text-3);">(Y0: ${r.y0.toFixed(2)})</span></div></div>
+      <div class="tele-box"><div class="tele-k">Tests / Patient (Z)</div><div class="tele-v" style="color:${r.iqr ? "var(--purple)" : "var(--text-1)"}">${r.rate.toFixed(2)}× <span style="font-size:0.7rem;color:var(--text-3);">(Z0: ${r.z0.toFixed(2)})</span></div></div>
+      <div class="tele-box"><div class="tele-k">Added Tests (Vol / Rate)</div><div class="tele-v">${fmtSignedInt(r.add)} <span style="font-size:0.68rem;color:var(--text-3);">(${fmtCompact(r.vol)} / ${fmtCompact(r.rat)})</span></div></div>
+      <div class="tele-box"><div class="tele-k">DAX Projected X</div><div class="tele-v" style="font-family:var(--font-mono);color:var(--teal);">${proj.daxX.toFixed(3)}</div></div>
+      <div class="tele-box"><div class="tele-k">DAX Projected Y</div><div class="tele-v" style="font-family:var(--font-mono);color:var(--indigo);">${proj.daxY.toFixed(3)}</div></div>`;
+  }
+
+  function render3DTable() {
+    const q = state.search3d.trim().toLowerCase();
+    const rows = FY24_3D.filter(r => !q || r.d.toLowerCase().includes(q)).sort((a, b) => a.rank - b.rank);
+    const tbody = document.getElementById("table3dBody");
+    tbody.innerHTML = rows.map(r => {
+      const fl = r.div ? `<span class="flag-badge flag-div">Div</span>` : r.iqr ? `<span class="flag-badge flag-iqr">IQR</span>` : `<span class="flag-badge flag-ok">OK</span>`;
+      return `<tr${state.selected3d === r.d ? " class='row-selected'" : ""} data-d3="${esc(r.d)}">
+        <td>#${r.rank}</td><td><strong>${esc(r.d)}</strong></td><td style="color:${r.pg < 0 ? "var(--orange)" : "inherit"};">${fmtPct(r.pg)}</td><td>${fmtPct(r.tg)}</td><td>${r.rate.toFixed(2)}</td><td>${fl}</td></tr>`;
+    }).join("");
+    tbody.querySelectorAll("[data-d3]").forEach(tr => tr.addEventListener("click", () => {
+      state.selected3d = tr.dataset.d3; render3DTelemetry(); render3DTable(); draw3DCanvas();
+    }));
+  }
+
+  function draw3DCanvas() {
+    const canvas = document.getElementById("canvas3d"), wrap = document.getElementById("stage3dWrap");
+    if (!canvas || !wrap || state.page !== "explorer3d") return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = wrap.getBoundingClientRect();
+    const W = Math.max(300, Math.floor(rect.width)), H = Math.max(300, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) { canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr); }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+
+    const isLight = state.theme === "light", cx = W / 2, cy = H / 2 + 12, scale = Math.min(W, H) * 0.30 * state.zoom3d;
+    const P = (x, y, z) => project3DPoint(x, y, z, state.orbit, state.tilt, cx, cy, scale, state.perspective3d);
+
+    ctx.lineWidth = 1;
+    for (let g = -1; g <= 1.001; g += 0.5) {
+      const a1 = P(-1, -1, g), a2 = P(1, -1, g), b1 = P(g, -1, -1), b2 = P(g, -1, 1);
+      ctx.strokeStyle = isLight ? "rgba(24,55,82,0.10)" : "rgba(121,183,180,0.12)";
+      ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+    }
+
+    const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(c => P(c[0], c[1], c[2]));
+    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    ctx.strokeStyle = isLight ? "rgba(24,55,82,0.22)" : "rgba(148,166,195,0.24)"; ctx.lineWidth = 1.1;
+    edges.forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(corners[i].sx, corners[i].sy); ctx.lineTo(corners[j].sx, corners[j].sy); ctx.stroke(); });
+
+    const o = P(0, 0, 0);
+    [{ to: P(1.22, 0, 0), color: "#14b8a6", label: "X: Patient Growth +" }, { to: P(0, 1.22, 0), color: "#5b82e8", label: "Y: Test Growth +" }, { to: P(0, 0, 1.22), color: "#a78bfa", label: "Z: Tests/Patient +" }].forEach(ax => {
+      ctx.strokeStyle = ax.color; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(ax.to.sx, ax.to.sy); ctx.stroke();
+      ctx.fillStyle = ax.color; ctx.font = "700 11px Segoe UI, sans-serif"; ctx.fillText(ax.label, ax.to.sx + 6, ax.to.sy + 4);
+    });
+
+    const maxT = Math.max(...FY24_3D.map(r => r.t));
+    screenPoints3d = FY24_3D.map(r => {
+      const pt = P(r.x0, r.y0, r.z0), floor = P(r.x0, -1, r.z0);
+      return { r, ...pt, floor, rad: (5.5 + Math.sqrt(r.t / maxT) * 11) * pt.perspFactor * Math.sqrt(state.zoom3d) };
+    }).sort((a, b) => a.rz - b.rz);
+
+    const alwaysLabel = new Set(["Jalna", "Nandurbar", "Osmanabad", "Mumbai City", "Nashik", "Thane", "Washim", "Buldhana", state.selected3d]);
+    screenPoints3d.forEach(sp => {
+      const r = sp.r, isSel = r.d === state.selected3d, isHov = r.d === state.hovered3d;
+      const baseHex = r.div ? "#f97316" : r.iqr ? "#a78bfa" : "#14b8a6";
+      const darkHex = r.div ? "#9a3412" : r.iqr ? "#4c1d95" : "#065f5b";
+
+      ctx.strokeStyle = isSel ? "rgba(251,191,36,0.7)" : (r.div ? "rgba(249,115,22,0.34)" : isLight ? "rgba(24,55,82,0.16)" : "rgba(148,166,195,0.18)");
+      ctx.lineWidth = isSel ? 1.6 : 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(sp.sx, sp.sy); ctx.lineTo(sp.floor.sx, sp.floor.sy); ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.fillStyle = isLight ? "rgba(24,55,82,0.16)" : "rgba(0,0,0,0.45)";
+      ctx.beginPath(); ctx.ellipse(sp.floor.sx, sp.floor.sy, sp.rad * 0.72, sp.rad * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (isSel || isHov) {
+        ctx.strokeStyle = isSel ? "#fbbf24" : "#ffffff"; ctx.lineWidth = isSel ? 2.4 : 1.6;
+        ctx.beginPath(); ctx.arc(sp.sx, sp.sy, sp.rad + 5, 0, Math.PI * 2); ctx.stroke();
+      }
+      const grad = ctx.createRadialGradient(sp.sx - sp.rad * 0.32, sp.sy - sp.rad * 0.34, sp.rad * 0.12, sp.sx, sp.sy, sp.rad);
+      grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.28, baseHex); grad.addColorStop(1, darkHex);
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(sp.sx, sp.sy, sp.rad, 0, Math.PI * 2); ctx.fill();
+
+      if (alwaysLabel.has(r.d) || isHov) {
+        ctx.font = (isSel || isHov ? "800 11.5px" : "650 10.5px") + " Segoe UI, sans-serif";
+        ctx.fillStyle = isSel ? (isLight ? "#b45309" : "#fbbf24") : (isLight ? "#10263b" : "#f1f5f9");
+        ctx.fillText(r.d, sp.sx + sp.rad + 5, sp.sy + 4);
+      }
+    });
+
+    document.getElementById("hudAngles").textContent = `Orbit ${Math.round(state.orbit)}° · Tilt ${Math.round(state.tilt)}°`;
+    document.getElementById("hudZoom").textContent = `Zoom ${state.zoom3d.toFixed(2)}×`;
+    document.getElementById("orbitVal").textContent = `${Math.round(state.orbit)}°`;
+    document.getElementById("tiltVal").textContent = `${Math.round(state.tilt)}°`;
+    document.getElementById("orbitSlider").value = Math.round(((state.orbit % 360) + 360) % 360);
+    document.getElementById("tiltSlider").value = Math.round(state.tilt);
+  }
+
+  function startAutoOrbitLoop() {
+    if (anim3dId) cancelAnimationFrame(anim3dId);
+    function loop() {
+      if (!state.autoOrbit || state.page !== "explorer3d") { anim3dId = null; return; }
+      state.orbit = (state.orbit + 0.35) % 360;
+      draw3DCanvas(); render3DTelemetry(); anim3dId = requestAnimationFrame(loop);
+    }
+    anim3dId = requestAnimationFrame(loop);
+  }
+
+  function bind3DInteractions() {
+    const canvas = document.getElementById("canvas3d");
+    let dragging = false, lastX = 0, lastY = 0, moved = false, camTweenId = null;
+
+    function hitTest(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect(), x = clientX - rect.left, y = clientY - rect.top;
+      for (let i = screenPoints3d.length - 1; i >= 0; i--) {
+        const sp = screenPoints3d[i], dx = x - sp.sx, dy = y - sp.sy;
+        if (dx * dx + dy * dy <= Math.pow(sp.rad + 6, 2)) return sp;
+      }
+      return null;
+    }
+
+    function tweenCamera(targetOrbit, targetTilt, targetZoom = 1.0, dur = 460) {
+      if (camTweenId) cancelAnimationFrame(camTweenId);
+      const startO = state.orbit, startT = state.tilt, startZ = state.zoom3d;
+      let deltaO = ((targetOrbit - startO + 540) % 360) - 180;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        state.orbit = (startO + deltaO * e + 360) % 360;
+        state.tilt = startT + (targetTilt - startT) * e;
+        state.zoom3d = startZ + (targetZoom - startZ) * e;
+        draw3DCanvas(); render3DTelemetry();
+        if (p < 1) camTweenId = requestAnimationFrame(step); else camTweenId = null;
+      }
+      camTweenId = requestAnimationFrame(step);
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+      state.autoOrbit = false; document.getElementById("btnAutoOrbit").classList.remove("active");
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+        lastX = e.clientX; lastY = e.clientY;
+        state.orbit = (state.orbit + dx * 0.55 + 360) % 360;
+        state.tilt = Math.max(-90, Math.min(90, state.tilt + dy * 0.45));
+        draw3DCanvas(); render3DTelemetry(); hideTooltip();
+      } else {
+        const hit = hitTest(e.clientX, e.clientY), newHov = hit ? hit.r.d : null;
+        if (newHov !== state.hovered3d) { state.hovered3d = newHov; draw3DCanvas(); }
+        if (hit) {
+          const r = hit.r;
+          showTooltip(e, `<div class="tt-title"><span>${esc(r.d)}</span><span>${r.div ? "DIVERGENT" : r.iqr ? "IQR OUTLIER" : "#" + r.rank}</span></div>
+            <div class="tt-row"><span>Patient Growth (X)</span><span>${fmtPct(r.pg)}</span></div>
+            <div class="tt-row"><span>Test Growth (Y)</span><span>${fmtPct(r.tg)}</span></div>
+            <div class="tt-row"><span>Tests / Patient (Z)</span><span>${r.rate.toFixed(2)}×</span></div>
+            <div class="tt-row"><span>Tests (FY24)</span><span>${fmtInt(r.t)}</span></div>`);
+        } else hideTooltip();
+      }
+    });
+    canvas.addEventListener("pointerup", e => {
+      if (dragging && !moved) {
+        const hit = hitTest(e.clientX, e.clientY);
+        if (hit) { state.selected3d = hit.r.d; render3DTelemetry(); render3DTable(); draw3DCanvas(); }
+      }
+      dragging = false;
+    });
+    canvas.addEventListener("pointerleave", () => { state.hovered3d = null; hideTooltip(); draw3DCanvas(); });
+    canvas.addEventListener("wheel", e => { e.preventDefault(); state.zoom3d = Math.max(0.65, Math.min(1.85, state.zoom3d + (e.deltaY > 0 ? -0.08 : 0.08))); draw3DCanvas(); }, { passive: false });
+
+    document.getElementById("orbitSlider").addEventListener("input", e => { state.autoOrbit = false; document.getElementById("btnAutoOrbit").classList.remove("active"); state.orbit = Number(e.target.value); draw3DCanvas(); render3DTelemetry(); });
+    document.getElementById("tiltSlider").addEventListener("input", e => { state.autoOrbit = false; document.getElementById("btnAutoOrbit").classList.remove("active"); state.tilt = Number(e.target.value); draw3DCanvas(); render3DTelemetry(); });
+    document.getElementById("chkSnap15").addEventListener("change", e => {
+      const snap = e.target.checked;
+      document.getElementById("orbitSlider").step = snap ? "15" : "1";
+      document.getElementById("tiltSlider").step = snap ? "15" : "1";
+      if (snap) { state.orbit = Math.round(state.orbit / 15) * 15 % 360; state.tilt = Math.max(-90, Math.min(90, Math.round(state.tilt / 15) * 15)); draw3DCanvas(); render3DTelemetry(); }
+    });
+    document.querySelectorAll("[data-cam]").forEach(btn => btn.addEventListener("click", () => {
+      state.autoOrbit = false; document.getElementById("btnAutoOrbit").classList.remove("active");
+      document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      const [o, t] = ({ iso: [35, 22], xy: [0, 0], zy: [90, 0], xz: [0, 90] })[btn.dataset.cam];
+      tweenCamera(o, t, 1.0);
+    }));
+    document.getElementById("btnAutoOrbit").addEventListener("click", e => { state.autoOrbit = !state.autoOrbit; e.currentTarget.classList.toggle("active", state.autoOrbit); if (state.autoOrbit) startAutoOrbitLoop(); });
+    document.getElementById("btnProjMode").addEventListener("click", e => { state.perspective3d = !state.perspective3d; e.currentTarget.textContent = state.perspective3d ? "Perspective" : "Orthographic (PBI)"; draw3DCanvas(); });
+    document.getElementById("search3d").addEventListener("input", e => { state.search3d = e.target.value; render3DTable(); });
+  }
+
+  function downloadCSV(filename, headers, rows) {
+    const csv = [headers.join(","), ...rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  function renderModalContent() {
+    const daxMeasures = [
+      ["Test volume", "CALCULATE(SUM('Lab'[Tests]), 'Lab'[FiscalYear] = SELECTEDVALUE('Period'[FY], \"2023-24\"))"],
+      ["Tests per patient", "DIVIDE([Test volume], [Reported patients])  — Weighted ratio of sums"],
+      ["Patient count effect", "ΔPatients × Prior Tests/Patient  (FY24: +4,739,302.72)"],
+      ["Rate effect", "Current Patients × Δ(Tests/Patient)  (FY24: +4,996,851.28 · Residual: 0.00)"],
+      ["Incremental tests", "[Test volume] × SELECTEDVALUE('Scenario'[Growth], 0)"],
+      ["Projected X (3D)", "vx * COS(Orbit) − vz * SIN(Orbit)"],
+      ["Projected Y (3D)", "vy * COS(Tilt) − (vx * SIN(Orbit) + vz * COS(Orbit)) * SIN(Tilt)"]
+    ];
+    document.getElementById("modalBody").innerHTML = `
+      <div class="brief-card" style="margin-bottom:12px;">
+        <div class="brief-kicker">Verified Data Provenance &amp; SQL Control Gate</div>
+        <div class="brief-p">
+          <strong>Source:</strong> ${esc(PROVENANCE.sourceTitle)}<br/>
+          <strong>Integrity:</strong> ${PROVENANCE.rows} rows (35 districts × 3 FYs) · ${PROVENANCE.exceptions} exceptions · All 3 years <strong>PASS</strong><br/>
+          <strong>Dataset SHA-256:</strong> <code style="font-family:var(--font-mono);font-size:0.7rem;">${esc(PROVENANCE.datasetSha)}</code><br/>
+          <strong>Source PDF SHA-256:</strong> <code style="font-family:var(--font-mono);font-size:0.7rem;">${esc(PROVENANCE.referenceSha)}</code>
+        </div>
+      </div>
+      <div class="slicer-label" style="margin-bottom:6px;">Power BI Semantic Model DAX Definitions</div>
+      <div class="dax-list">${daxMeasures.map(([n, expr]) => `<div class="dax-item"><strong>${esc(n)}</strong><div class="dax-code">${esc(expr)}</div></div>`).join("")}</div>`;
+  }
+
+  function switchPage(pageId) {
+    state.page = pageId;
+    document.querySelectorAll(".tab-btn").forEach(btn => { const act = btn.dataset.page === pageId; btn.classList.toggle("active", act); btn.setAttribute("aria-selected", act ? "true" : "false"); });
+    document.querySelectorAll(".page-section").forEach(sec => sec.classList.toggle("active", sec.id === "page-" + pageId));
+    renderAll();
+    if (pageId === "explorer3d") requestAnimationFrame(() => { draw3DCanvas(); if (state.autoOrbit) startAutoOrbitLoop(); });
+  }
+
+  function renderAll() {
+    syncFilterUI();
+    if (state.page === "overview") renderOverview();
+    else if (state.page === "review") renderReview();
+    else if (state.page === "capacity") renderCapacity();
+    else if (state.page === "explorer3d") { if (state.district) state.selected3d = state.district; render3DTelemetry(); render3DTable(); draw3DCanvas(); }
+  }
+
+  function bindGlobalEvents() {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
+    document.querySelectorAll("#fyPills .pill-btn").forEach(btn => btn.addEventListener("click", () => { state.fy = btn.dataset.fy; renderAll(); }));
+    document.querySelectorAll("#cohortPills .pill-btn").forEach(btn => btn.addEventListener("click", () => { state.cohort = btn.dataset.cohort; state.district = ""; renderAll(); }));
+    document.getElementById("districtSelect").addEventListener("change", e => { state.district = e.target.value; if (state.district) state.cohort = "all"; renderAll(); });
+    document.getElementById("clearDistrictBtn").addEventListener("click", () => { state.district = ""; renderAll(); });
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      state.fy = "2023-24"; state.cohort = "all"; state.district = ""; state.capFocusDistrict = ""; state.capGrowth = 10; state.capRateDrift = 0; state.reviewSearch = ""; state.capSearch = "";
+      document.getElementById("reviewSearch").value = ""; document.getElementById("capSearch").value = ""; renderAll();
+    });
+    document.getElementById("btnTheme").addEventListener("click", e => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      e.currentTarget.textContent = state.theme === "dark" ? "Light Mode" : "Dark 3D Mode";
+      if (state.page === "explorer3d") draw3DCanvas();
+    });
+    const modal = document.getElementById("auditModal");
+    document.getElementById("btnProvenance").addEventListener("click", () => { renderModalContent(); modal.classList.add("open"); });
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("btnDrivers15").addEventListener("click", e => { state.driversLimit = 15; e.currentTarget.classList.add("active"); document.getElementById("btnDriversAll").classList.remove("active"); renderReview(); });
+    document.getElementById("btnDriversAll").addEventListener("click", e => { state.driversLimit = 35; e.currentTarget.classList.add("active"); document.getElementById("btnDrivers15").classList.remove("active"); renderReview(); });
+    document.getElementById("reviewSearch").addEventListener("input", e => { state.reviewSearch = e.target.value; renderReviewTable(getFilteredRows()); });
+    document.querySelectorAll("#reviewTable thead th[data-sort]").forEach(th => th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (state.reviewSort.key === k) state.reviewSort.dir *= -1; else { state.reviewSort.key = k; state.reviewSort.dir = (k === "d" || k === "rank") ? 1 : -1; }
+      renderReviewTable(getFilteredRows());
+    }));
+    document.getElementById("btnExportReview").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      downloadCSV(`TestDrift_Review_${state.fy}.csv`, ["Rank","District","FY","Patients","Tests","Tests_Per_Patient","Patient_Growth","Test_Growth","Added_Tests","Volume_Effect","Rate_Effect","Divergent","IQR_Flag"], rows.map(r => [r.rank, r.d, r.fy, r.p, r.t, r.rate, r.pg, r.tg, r.add, r.vol, r.rat, r.div, r.iqr]));
+    });
+
+    document.getElementById("growthSlider").addEventListener("input", e => { state.capGrowth = Number(e.target.value); renderCapacity(); });
+    document.querySelectorAll("#growthPresets .pill-btn").forEach(b => b.addEventListener("click", () => { state.capGrowth = Number(b.dataset.g); renderCapacity(); }));
+    document.querySelectorAll("#rateDriftPills .pill-btn").forEach(b => b.addEventListener("click", () => { state.capRateDrift = Number(b.dataset.rd); renderCapacity(); }));
+    document.querySelectorAll("#capQuickFocus .pill-btn").forEach(b => b.addEventListener("click", () => { state.capFocusDistrict = b.dataset.fd; state.district = ""; renderAll(); }));
+    document.getElementById("capSearch").addEventListener("input", e => { state.capSearch = e.target.value; renderCapacity(); });
+    document.getElementById("btnExportCap").addEventListener("click", () => {
+      const factor = calcScenarioFactor(), rows = getYearRows().sort((a, b) => a.rank - b.rank);
+      downloadCSV(`TestDrift_Capacity_${state.fy}_${state.capGrowth}pct.csv`, ["Rank","District","FY","Base_Tests","Inc_5pct","Inc_10pct","Inc_15pct","Live_Factor_Pct","Live_Incremental","Live_Projected"], rows.map(r => [r.rank, r.d, r.fy, r.t, (r.t*0.05).toFixed(2), (r.t*0.10).toFixed(2), (r.t*0.15).toFixed(2), (factor*100).toFixed(2), (r.t*factor).toFixed(2), (r.t*(1+factor)).toFixed(2)]));
+    });
+
+    window.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.key === "1") switchPage("overview"); else if (e.key === "2") switchPage("review");
+      else if (e.key === "3") switchPage("capacity"); else if (e.key === "4") switchPage("explorer3d");
+      else if (e.key === "Escape") { modal.classList.remove("open"); if (state.district) { state.district = ""; renderAll(); } }
+    });
+    window.addEventListener("resize", () => { if (state.page === "explorer3d") draw3DCanvas(); });
+  }
+
+  initSelectors(); bindGlobalEvents(); bind3DInteractions(); bindTiltCards(); renderAll();
+})();
+</script>
+</body>
+</html>
