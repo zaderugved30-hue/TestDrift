@@ -1,6 +1,6 @@
 # TestDrift — Maharashtra Diagnostic Laboratory Workload Intelligence
 
-[![Live 3D Dashboard](file:///D:/TestDrift/index.html)
+[![Live 3D Dashboard](https://img.shields.io/badge/Live_3D_Dashboard-Open_Interactive_Suite-14b8a6?style=for-the-badge&logo=githubpages&logoColor=white)](https://zaderugved30-hue.github.io/TestDrift/)
 [![SQL Control Gate](https://img.shields.io/badge/SQL_Control_Gate-PASS_(105_Rows)-34d399?style=for-the-badge&logo=postgresql&logoColor=white)](docs/verification.md)
 [![Power BI](https://img.shields.io/badge/Power_BI-PBIP_Semantic_Model-f2c811?style=for-the-badge&logo=powerbi&logoColor=black)](PowerBI/TestDrift.pbip)
 [![Python EDA](https://img.shields.io/badge/Python-3.12_EDA_Verified-3776ab?style=for-the-badge&logo=python&logoColor=white)](notebooks/TestDrift_EDA.ipynb)
@@ -11,7 +11,7 @@
 
 ## Live Interactive 3D Dashboard
 
-**[Launch the 4-Page 3D Dashboard on GitHub Pages](file:///D:/TestDrift/index.html)**
+**[Launch the 4-Page 3D Dashboard on GitHub Pages](https://zaderugved30-hue.github.io/TestDrift/)**
 
 All four Power BI report pages are mirrored in a single, zero-dependency interactive web application (`index.html`) powered by the exact reconciled PostgreSQL and Power BI semantic model dataset (105 district-year records, 0 exceptions):
 
@@ -137,5 +137,4 @@ Set `TESTDRIFT_PGBIN` if PostgreSQL binaries are installed outside the standard 
 
 * **Primary Source:** [Maharashtra Public Health Department, March 2025, Part 1](https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/08/2025081946322959.pdf#page=88), printed pages 85–87 (PDF pages 88–90). The published PDF carries an internal-circulation label; review reuse permissions before any external redistribution.
 * **Programme Context:** [National Health Mission — Guidance Document for Free Laboratory Services](https://nhm.gov.in/New_Updates_2018/NHM_Components/Health_System_Stregthening/Comprehensive_primary_health_care/letter/Guidance_document_for_Free_Laboratory_Services.pdf#page=70).
-* **Privacy & Ethics:** Contains historical district-level aggregate counts only. No patient identifiers, credentials, clinical recommendations, or original PDF files are included
-* 
+* **Privacy & Ethics:** Contains historical district-level aggregate counts only. No patient identifiers, credentials, clinical recommendations, or original PDF files are included.
